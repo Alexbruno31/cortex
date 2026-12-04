@@ -27,8 +27,7 @@
     --green: #2ecc71;
     --text: #e0e2e8;
     --muted: #8a8f9e;
-    
-    /* Discord Colors */
+
     --dc-bg: #2f3136;
     --dc-text: #dcddde;
     --dc-title: #ffffff;
@@ -39,7 +38,7 @@
 
   body {
     background-color: var(--bg);
-    background-image: 
+    background-image:
       radial-gradient(circle at 50% 15%, #121520 0%, #050608 70%),
       linear-gradient(rgba(212, 163, 36, 0.03) 1px, transparent 1px),
       linear-gradient(90deg, rgba(212, 163, 36, 0.03) 1px, transparent 1px);
@@ -62,6 +61,46 @@
   }
 
   .mono { font-family: 'Share Tech Mono', monospace; }
+
+  /* ============ 404 DECOY (looks like default GitHub Pages 404) ============ */
+  #decoy-page {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    overflow-y: auto;
+    padding: 60px 20px;
+    background: #fdfdfd;
+    color: #2f363d;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    text-align: center;
+    line-height: 1.6;
+    font-size: 16px;
+  }
+  #decoy-page .decoy-inner { max-width: 680px; margin: 0 auto; }
+  #decoy-page h1 {
+    font-family: Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 40px;
+    font-weight: 300;
+    color: #2f363d;
+    margin: 40px 0 8px;
+    letter-spacing: 2px;
+  }
+  #decoy-page h2 {
+    font-family: Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 18px;
+    font-weight: 400;
+    color: #6a737d;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+  }
+  #decoy-page p { margin: 0 auto 14px; color: #2f363d; }
+  #decoy-page a { color: #0366d6; text-decoration: none; }
+  #decoy-page a:hover { text-decoration: underline; }
+  #decoy-page .decoy-muted { color: #6a737d; font-size: 14px; margin-top: 40px; }
+
+  /* ============ TERMINAL ============ */
+  #terminal-wrapper { display: none; }
 
   header {
     position: sticky;
@@ -99,7 +138,7 @@
     box-shadow: 0 0 0 2px var(--gold), 0 0 14px rgba(212, 163, 36, 0.6);
   }
 
-  nav { display: flex; gap: 10px; flex-wrap: wrap; }
+  nav { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
   .nav-link {
     text-decoration: none;
@@ -112,6 +151,9 @@
     text-transform: uppercase;
     letter-spacing: 1px;
     transition: all 0.2s;
+    cursor: pointer;
+    background: none;
+    font-family: inherit;
   }
 
   .nav-link:hover, .nav-link.active {
@@ -121,6 +163,8 @@
   }
 
   .nav-link.active { color: var(--gold); }
+  .nav-link.lock { color: var(--muted); opacity: 0.6; }
+  .nav-link.lock:hover { color: var(--red); border-color: var(--red); opacity: 1; }
 
   main {
     max-width: 1240px;
@@ -318,7 +362,6 @@
   .img-thumb-box img { max-width: 100%; max-height: 90px; display: block; border-radius: 3px; }
   .img-thumb-box span { display: block; font-size: 10px; color: var(--muted); margin-top: 4px; }
 
-  /* DISCORD LIVE PREVIEW STYLES */
   .discord-preview-container {
     background: #36393f;
     padding: 15px;
@@ -349,15 +392,13 @@
   .dc-image { max-width: 100%; border-radius: 4px; margin-top: 4px; display: none; }
   .dc-thumb { float: right; max-width: 80px; max-height: 80px; border-radius: 4px; margin-left: 12px; display: none; }
   .dc-footer { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--dc-footer); margin-top: 8px; }
-  .dc-footer img { width: 20px; height: 20px; border-radius: 50%; display: none; }
-  
-  /* FIELD EDITOR UI */
+
   .fields-editor { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
   .field-row { display: grid; grid-template-columns: 1fr 1.5fr auto auto; gap: 8px; align-items: center; }
   .field-row input[type="text"] { padding: 6px 8px; font-size: 13px; }
   .field-row label { display: flex; align-items: center; gap: 4px; font-size: 11px; text-transform: none; margin: 0; cursor: pointer; }
   .field-row input[type="checkbox"] { cursor: pointer; }
-  
+
   footer {
     border-top: 1px solid var(--border);
     padding: 30px 5%;
@@ -369,6 +410,21 @@
 </head>
 <body>
 
+<!-- ============ 404 DECOY ============ -->
+<div id="decoy-page">
+  <div class="decoy-inner">
+    <h1>404</h1>
+    <h2>File not found</h2>
+    <p>The site configured at this address does not contain the requested file.</p>
+    <p>If this is your site, make sure that the filename case matches the URL as well as any file permissions.<br>
+    For root URLs (like <code>http://example.com/</code>) you must provide an <code>index.html</code> file.</p>
+    <p><a href="https://help.github.com/pages/">Read the full documentation</a> for more information about using GitHub Pages.</p>
+    <p class="decoy-muted">GitHub Pages · status: 404</p>
+  </div>
+</div>
+
+<!-- ============ TERMINAL ============ -->
+<div id="terminal-wrapper">
 <header>
   <a href="index.html" class="logo">
     <span class="logo-core"></span>
@@ -379,6 +435,7 @@
     <a href="wiki.html" class="nav-link">База Данных и Карта</a>
     <a href="newbie.html" class="nav-link">Новичкам</a>
     <a href="architect.html" class="nav-link active">Терминал</a>
+    <button type="button" class="nav-link lock" onclick="lockTerminal()" title="Заблокировать сессию">🔒</button>
   </nav>
 </header>
 
@@ -473,7 +530,7 @@
               <input type="url" id="post-thumb" placeholder="https://.../icon.png" oninput="updateDiscordPreview(); updateImgPreviews();">
             </div>
           </div>
-          
+
           <div class="row-2">
             <div class="field">
               <label>Футер (подпись внизу)</label>
@@ -487,7 +544,6 @@
             </div>
           </div>
 
-          <!-- BLOCK: EMBED FIELDS -->
           <div class="field" style="margin-top: 10px;">
             <label style="display: flex; justify-content: space-between; align-items: center;">
               <span>Поля Embed (Fields)</span>
@@ -526,12 +582,9 @@
           <textarea id="post-body" placeholder="Введи текст сообщения для канала Discord..." oninput="updateDiscordPreview()"></textarea>
         </div>
 
-        <!-- LIVE PREVIEW WINDOW -->
         <div class="discord-preview-container">
           <div class="mono" style="font-size: 10px; color: #b9bbbe; margin-bottom: 8px; text-transform: uppercase;">Живой предпросмотр</div>
-          <div id="live-preview-content">
-            <!-- Preview injected here via JS -->
-          </div>
+          <div id="live-preview-content"></div>
         </div>
 
         <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px;">
@@ -682,14 +735,13 @@
         <button type="button" class="btn btn-secondary" style="width: 100%;" onclick="saveCustomTemplate()">Сохранить текущий пост как шаблон</button>
         <div class="webhook-list" id="custom-tpl-list"></div>
       </div>
-      
-      <!-- EXPORT / IMPORT PANEL -->
+
       <div class="panel">
         <div class="panel-title">
           <span>[ ⇅ ] СИСТЕМА (БЭКАП)</span>
         </div>
         <p style="font-size: 13px; color: var(--muted); margin-bottom: 12px;">
-          Сохрани все свои вебхуки, шаблоны и блокнот в один файл, чтобы перенести на другое устройство или сделать резервную копию.
+          Сохрани все свои вебхуки, шаблоны и блокнот в один файл.
         </p>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
           <button type="button" class="btn btn-secondary" onclick="exportData()">📥 Экспорт в JSON</button>
@@ -714,30 +766,85 @@
 <footer>
   <p class="mono">КОРТЕКС: ПОД СВОДОМ · ТЕРМИНАЛ АРХИТЕКТОРА · ЛОКАЛЬНЫЙ РЕЖИМ</p>
 </footer>
+</div>
 
 <script>
+  /* ============================================================
+     СЕКРЕТНЫЙ КОД ДОСТУПА
+     Меняй на что угодно. Чем длиннее — тем лучше.
+     Вход: architect.html#ТВОЙ_КОД
+     ============================================================ */
+  const SECRET_CODE = 'X7-ARCHITECT-2024';
+  const SESSION_KEY = 'cortex_terminal_unlocked';
+
+  function getCodeFromUrl() {
+    const hash = window.location.hash.slice(1);
+    if (hash) {
+      try { return decodeURIComponent(hash); } catch (e) { return hash; }
+    }
+    const params = new URLSearchParams(window.location.search);
+    return params.get('k') || '';
+  }
+
+  function showTerminal() {
+    document.getElementById('decoy-page').style.display = 'none';
+    document.getElementById('terminal-wrapper').style.display = 'block';
+  }
+
+  function showDecoy() {
+    document.getElementById('decoy-page').style.display = 'block';
+    document.getElementById('terminal-wrapper').style.display = 'none';
+  }
+
+  function lockTerminal() {
+    sessionStorage.removeItem(SESSION_KEY);
+    window.location.href = window.location.pathname;
+  }
+
+  function initAccessGate() {
+    const urlCode = getCodeFromUrl();
+    const isUnlocked = sessionStorage.getItem(SESSION_KEY) === '1';
+
+    if (urlCode && urlCode === SECRET_CODE) {
+      sessionStorage.setItem(SESSION_KEY, '1');
+      // Убираем код из URL, чтобы не светить в истории на скриншотах/шаринге
+      window.history.replaceState(null, '', window.location.pathname);
+      showTerminal();
+      return true;
+    }
+
+    if (isUnlocked && !urlCode) {
+      showTerminal();
+      return true;
+    }
+
+    showDecoy();
+    return false;
+  }
+
+  /* ============================================================
+     ДАЛЬШЕ — САМ ТЕРМИНАЛ. Не трогай без нужды.
+     ============================================================ */
+
   const STORAGE_WH = 'cortex_architect_webhooks';
   const STORAGE_NOTES = 'cortex_architect_notes';
   const STORAGE_TPL = 'cortex_architect_custom_templates';
 
   let webhooks = JSON.parse(localStorage.getItem(STORAGE_WH) || '[]');
   let customTemplates = JSON.parse(localStorage.getItem(STORAGE_TPL) || '[]');
-  let currentFields = []; // Array to store embed fields [{name, value, inline}]
+  let currentFields = [];
 
   const BUILTIN_TEMPLATES = {
     coop_general: {
-      mode: 'embed',
-      color: '58879',
+      mode: 'embed', color: '58879',
       author: 'ИГРОВОЙ ОТДЕЛ // СБОР КОМАНДЫ',
       title: '◈ СОВМЕСТНЫЙ ИГРОВОЙ ВЕЧЕР',
       body: '» **Игра:** Указать игру\n» **Старт:** Сегодня в {time} МСК\n» **Сбор:** Голосовой канал сообщества\n\nЗалетайте, даже если не участвуете в ТРП — рады всем.',
       footer: 'КОРТЕКС: ПОД СВОДОМ · ИГРОВОЙ ОТДЕЛ',
-      timestamp: true,
-      fields: []
+      timestamp: true, fields: []
     },
     coop_mc: {
-      mode: 'embed',
-      color: '3066993',
+      mode: 'embed', color: '3066993',
       author: 'ПЕСОЧНИЦА // MINECRAFT',
       title: '⬡ ЗАПУСК И СБОР В MINECRAFT',
       body: '» **Версия / Сборка:** Указать версию\n» **Адрес / Подключение:** В закреплённом сообщении канала\n» **Время сбора:** 19:00 МСК\n\nСобираем ресурсы, строим базу и исследуем мир вместе.',
@@ -748,9 +855,24 @@
         { name: 'Время', value: '19:00 МСК', inline: true }
       ]
     },
+    coop_terraria: {
+      mode: 'embed', color: '58879',
+      author: 'ПРИКЛЮЧЕНИЯ // TERRARIA',
+      title: '⌖ ПОХОД И ЗАЧИСТКА БОССОВ',
+      body: '» **Сложность:** Эксперт / Мастер\n» **Цель на вечер:** Подготовка арены и фарм боссов\n» **Старт:** 20:00 МСК\n\nНужны бойцы всех классов.',
+      footer: 'КОРТЕКС: ПОД СВОДОМ · TERRARIA',
+      timestamp: true, fields: []
+    },
+    coop_factorio: {
+      mode: 'embed', color: '13935396',
+      author: 'АВТОМАТИЗАЦИЯ // FACTORIO',
+      title: '⌬ ЗАПУСК КОНВЕЙЕРОВ',
+      body: '» **Задача:** Расширение производства и оборона периметра\n» **Старт:** 19:30 МСК\n\nЗавод должен расти.',
+      footer: 'КОРТЕКС: ПОД СВОДОМ · FACTORIO',
+      timestamp: true, fields: []
+    },
     rp_event: {
-      mode: 'embed',
-      color: '14222062',
+      mode: 'embed', color: '14222062',
       author: 'МЕГАПОЛИС-12 // СЮЖЕТНЫЙ ОТДЕЛ',
       title: '❖ СЮЖЕТНОЕ СОБЫТИЕ',
       body: '» **Локация:** Указать сектор\n» **Начало:** 20:00 МСК\n» **Допуск:** Все принятые анкеты\n\n────────────────────\nКраткая вводная события перед стартом.',
@@ -761,9 +883,32 @@
         { name: 'Фракция', value: 'Свободный вход', inline: true }
       ]
     },
+    rp_raid: {
+      mode: 'embed', color: '13935396',
+      author: 'ЭКСПЕДИЦИОННЫЙ КОРПУС // ARC',
+      title: '◬ РЕЙД ЗА ПЕРИМЕТР (ПУСТОШЬ / ОКЕАН)',
+      body: '» **Направление:** Пустошь / Токсичный Океан\n» **Сбор группы:** 19:30 МСК\n» **Уровень угрозы:** Высокий\n\nПроверьте снаряжение и импланты перед выходом за Свод.',
+      footer: 'АРХИВЫ АРХИТЕКТОРА',
+      timestamp: true, fields: []
+    },
+    rp_arbiter: {
+      mode: 'embed', color: '16729156',
+      author: 'КОРПОРАЦИЯ B // КАРАТЕЛЬНЫЙ КОРПУС',
+      title: '† ПРОТОКОЛ ЗАЧИСТКИ · НАРУШЕНИЕ ТАБУ',
+      body: 'Фиксируется критическое нарушение Табу Мегаполиса.\nВ сектор направлены **Арбитеры** и оперативники **Когтей**.\n\nВсем гражданским немедленно покинуть зону операции.',
+      footer: 'КОРПОРАЦИЯ B · КАРАТЕЛЬНЫЙ КОРПУС',
+      timestamp: true, fields: []
+    },
+    rp_cycle: {
+      mode: 'embed', color: '13935396',
+      author: 'ЯДРО МЕГАПОЛИСА-12 // КОНТРОЛЬ ЦИКЛА',
+      title: '⧖ СМЕНА ФАЗЫ ГОРОДА (18 ЧАСОВ)',
+      body: '» **Текущая фаза:** Ночь (18ч) / День (18ч)\n» **До следующего утра:** 36ч\n\nИскусственное термоядерное солнце переведено в следующий режим. Будьте осторожны на нижних ярусах.',
+      footer: 'ЯДРО МЕГАПОЛИСА-12',
+      timestamp: true, fields: []
+    },
     rp_char_ok: {
-      mode: 'embed',
-      color: '3066993',
+      mode: 'embed', color: '3066993',
       author: 'РЕЕСТР ГРАЖДАН // ДОПУСК',
       title: '✦ АНКЕТА ПРИНЯТА',
       body: 'Доступ к ролевым каналам Мегаполиса-12 открыт. Приятной игры.',
@@ -774,10 +919,24 @@
         { name: 'Фракция', value: 'Независимый', inline: true },
         { name: 'Сектор прибытия', value: 'Нижний Ярус', inline: true }
       ]
+    },
+    srv_update: {
+      mode: 'embed', color: '58879',
+      author: 'БАЗА ДАННЫХ // ОБНОВЛЕНИЕ',
+      title: '▣ ОБНОВЛЕНИЕ ЛОРА И СИСТЕМ',
+      body: 'Внесены изменения в архивы проекта и правила:\n• Пункт первый\n• Пункт второй\n\nАктуальная информация уже доступна на сайте и в каналах.',
+      footer: 'АРХИВЫ АРХИТЕКТОРА',
+      timestamp: true, fields: []
+    },
+    srv_partner: {
+      mode: 'embed', color: '13935396',
+      author: 'ВНЕШНИЕ СВЯЗИ // ПАРТНЁРСТВО',
+      title: '※ ЗАКЛЮЧЕНО СОГЛАШЕНИЕ О СОТРУДНИЧЕСТВЕ',
+      body: 'К сети союзных серверов присоединился новый проект. Подробности и приглашение ниже.',
+      footer: 'ВНЕШНИЕ СВЯЗИ',
+      timestamp: true, fields: []
     }
   };
-
-  // --- INITIALIZATION & UI RENDERING ---
 
   function renderWebhooks() {
     const select = document.getElementById('wh-select');
@@ -785,12 +944,10 @@
     const currentVal = select.value;
     select.innerHTML = '';
     list.innerHTML = '';
-
     if (!webhooks.length) {
       select.innerHTML = '<option value="">— Сначала добавь вебхук справа —</option>';
       return;
     }
-
     webhooks.forEach((wh, index) => {
       const opt = document.createElement('option');
       opt.value = wh.url;
@@ -816,12 +973,27 @@
     if (currentVal && webhooks.find(w => w.url === currentVal)) select.value = currentVal;
   }
 
+  function addWebhook() {
+    const nameInput = document.getElementById('wh-name');
+    const urlInput = document.getElementById('wh-url');
+    const name = nameInput.value.trim();
+    const url = urlInput.value.trim();
+    if (!name || !url.startsWith('https://discord.com/api/webhooks/')) {
+      alert('Укажи название и корректную ссылку https://discord.com/api/webhooks/...');
+      return;
+    }
+    webhooks.push({ name, url });
+    localStorage.setItem(STORAGE_WH, JSON.stringify(webhooks));
+    nameInput.value = '';
+    urlInput.value = '';
+    renderWebhooks();
+  }
+
   function renderCustomTemplates() {
     const group = document.getElementById('custom-tpl-group');
     const list = document.getElementById('custom-tpl-list');
     group.innerHTML = '';
     list.innerHTML = '';
-
     customTemplates.forEach((tpl, idx) => {
       const opt = document.createElement('option');
       opt.value = 'custom_' + idx;
@@ -853,8 +1025,8 @@
       const row = document.createElement('div');
       row.className = 'field-row';
       row.innerHTML = `
-        <input type="text" placeholder="Имя поля" value="${f.name || ''}" oninput="updateField(${i}, 'name', this.value)">
-        <input type="text" placeholder="Значение" value="${f.value || ''}" oninput="updateField(${i}, 'value', this.value)">
+        <input type="text" placeholder="Имя поля" value="${(f.name || '').replace(/"/g, '&quot;')}" oninput="updateField(${i}, 'name', this.value)">
+        <input type="text" placeholder="Значение" value="${(f.value || '').replace(/"/g, '&quot;')}" oninput="updateField(${i}, 'value', this.value)">
         <label class="mono"><input type="checkbox" ${f.inline ? 'checked' : ''} onchange="updateField(${i}, 'inline', this.checked)"> Inline</label>
         <button type="button" class="btn btn-danger" style="padding: 4px 8px; font-size: 11px;" onclick="removeField(${i})">✕</button>
       `;
@@ -863,7 +1035,7 @@
   }
 
   function addField() {
-    if(currentFields.length >= 25) return alert('Максимум 25 полей!');
+    if (currentFields.length >= 25) return alert('Максимум 25 полей!');
     currentFields.push({ name: '', value: '', inline: false });
     renderFields();
     updateDiscordPreview();
@@ -880,12 +1052,9 @@
     updateDiscordPreview();
   }
 
-  // --- DISCORD LIVE PREVIEW ENGINE ---
-
   function updateDiscordPreview() {
     const mode = document.getElementById('post-mode').value;
     const previewContainer = document.getElementById('live-preview-content');
-    
     const author = document.getElementById('post-author').value.trim();
     const title = document.getElementById('post-title').value.trim();
     const body = document.getElementById('post-body').value.trim();
@@ -895,25 +1064,15 @@
     const footerText = document.getElementById('embed-footer').value.trim();
     const showTimestamp = document.getElementById('embed-timestamp').checked;
 
-    // Handle Ping in preview
-    let displayBody = body;
-    if (mode === 'plain' || body.startsWith('@everyone') || body.startsWith('@here')) {
-       // Just show as is for now
-    }
-
     if (mode === 'plain') {
       previewContainer.innerHTML = `<div style="color: var(--dc-text); font-size: 14px; white-space: pre-wrap;">${body || '<span style="color:#72767d">Пустое сообщение...</span>'}</div>`;
       return;
     }
 
-    // Build Embed HTML
     let html = `<div class="dc-embed" style="border-color: #${colorHex}; position: relative;">`;
-    
-    // Thumbnail needs to be placed top-right, usually floating
     if (thumbUrl) {
       html += `<img src="${thumbUrl}" class="dc-thumb" style="display:block;" onerror="this.style.display='none'">`;
     }
-
     if (author) html += `<div class="dc-author">${author}</div>`;
     if (title) html += `<div class="dc-title">${title}</div>`;
     if (body) html += `<div class="dc-desc">${body}</div>`;
@@ -932,23 +1091,19 @@
       html += `</div>`;
     }
 
-    if (imageUrl) {
-      html += `<img src="${imageUrl}" class="dc-image" style="display:block;" onerror="this.style.display='none'">`;
-    }
+    if (imageUrl) html += `<img src="${imageUrl}" class="dc-image" style="display:block;" onerror="this.style.display='none'">`;
 
     if (footerText || showTimestamp) {
       html += `<div class="dc-footer">`;
       if (footerText) html += `<span>${footerText}</span>`;
       if (showTimestamp) {
         if (footerText) html += `<span>•</span>`;
-        // Simulate Discord timestamp
         const now = new Date();
         const timeStr = now.toLocaleDateString('ru-RU') + ' ' + now.toLocaleTimeString('ru-RU', {hour: '2-digit', minute:'2-digit'});
         html += `<span>${timeStr}</span>`;
       }
       html += `</div>`;
     }
-
     html += `</div>`;
     previewContainer.innerHTML = html;
   }
@@ -961,30 +1116,25 @@
   function updateImgPreviews() {
     const imgUrl = document.getElementById('post-image').value.trim();
     const thumbUrl = document.getElementById('post-thumb').value.trim();
-
     const bannerBox = document.getElementById('prev-banner-box');
     const bannerImg = document.getElementById('prev-banner-img');
-    if (imgUrl) { bannerImg.src = imgUrl; bannerBox.style.display = 'block'; } 
+    if (imgUrl) { bannerImg.src = imgUrl; bannerBox.style.display = 'block'; }
     else { bannerBox.style.display = 'none'; }
-
     const thumbBox = document.getElementById('prev-thumb-box');
     const thumbImg = document.getElementById('prev-thumb-img');
-    if (thumbUrl) { thumbImg.src = thumbUrl; thumbBox.style.display = 'block'; } 
+    if (thumbUrl) { thumbImg.src = thumbUrl; thumbBox.style.display = 'block'; }
     else { thumbBox.style.display = 'none'; }
   }
-
-  // --- TEMPLATE LOGIC & VARIABLES ---
 
   function replaceVariables(text) {
     const now = new Date();
     const dateStr = now.toLocaleDateString('ru-RU');
     const timeStr = now.toLocaleTimeString('ru-RU', {hour: '2-digit', minute:'2-digit'});
     const unix = Math.floor(now.getTime() / 1000);
-    
     return text
       .replace(/\{date\}/g, dateStr)
       .replace(/\{time\}/g, timeStr)
-      .replace(/\{timestamp\}/g, `<t:${unix}:F>`); // Discord timestamp format
+      .replace(/\{timestamp\}/g, `<t:${unix}:F>`);
   }
 
   function applyTemplate(key) {
@@ -1000,13 +1150,11 @@
     document.getElementById('post-mode').value = tpl.mode || 'embed';
     toggleMode();
     if (tpl.color) document.getElementById('embed-color').value = tpl.color;
-    
     document.getElementById('post-author').value = replaceVariables(tpl.author || '');
     document.getElementById('post-title').value = replaceVariables(tpl.title || '');
     document.getElementById('post-body').value = replaceVariables(tpl.body || '');
     document.getElementById('post-image').value = tpl.image || '';
     document.getElementById('post-thumb').value = tpl.thumb || '';
-    
     document.getElementById('embed-footer').value = replaceVariables(tpl.footer || 'КОРТЕКС: ПОД СВОДОМ · АРХИВ АРХИТЕКТОРА');
     document.getElementById('embed-timestamp').checked = tpl.timestamp !== false;
 
@@ -1015,7 +1163,6 @@
       value: replaceVariables(f.value),
       inline: f.inline
     }));
-    
     renderFields();
     updateImgPreviews();
     updateDiscordPreview();
@@ -1025,10 +1172,8 @@
     const nameInput = document.getElementById('custom-tpl-name');
     const name = nameInput.value.trim();
     if (!name) return alert('Введи название для своего шаблона.');
-    
     customTemplates.push({
-      name: name,
-      mode: document.getElementById('post-mode').value,
+      name, mode: document.getElementById('post-mode').value,
       color: document.getElementById('embed-color').value,
       author: document.getElementById('post-author').value.trim(),
       title: document.getElementById('post-title').value.trim(),
@@ -1039,13 +1184,10 @@
       timestamp: document.getElementById('embed-timestamp').checked,
       fields: currentFields
     });
-    
     localStorage.setItem(STORAGE_TPL, JSON.stringify(customTemplates));
     nameInput.value = '';
     renderCustomTemplates();
   }
-
-  // --- WEBHOOK SENDING ---
 
   async function sendWebhook() {
     const url = document.getElementById('wh-select').value;
@@ -1079,25 +1221,18 @@
     if (mode === 'plain') {
       payload = { content: body };
     } else {
-      const embed = {
-        color: color,
-        footer: { text: footerText || 'КОРТЕКС: ПОД СВОДОМ' }
-      };
+      const embed = { color, footer: { text: footerText || 'КОРТЕКС: ПОД СВОДОМ' } };
       if (showTimestamp) embed.timestamp = new Date().toISOString();
       if (author) embed.author = { name: author };
       if (title) embed.title = title;
       if (cleanBody) embed.description = cleanBody;
       if (imageUrl) embed.image = { url: imageUrl };
       if (thumbUrl) embed.thumbnail = { url: thumbUrl };
-
       if (currentFields.length > 0) {
         embed.fields = currentFields.filter(f => f.name || f.value).map(f => ({
-          name: f.name || '⁠', // fallback for empty name
-          value: f.value || '⁠',
-          inline: f.inline
+          name: f.name || '⁠', value: f.value || '⁠', inline: f.inline
         }));
       }
-
       payload = { content: contentPing, embeds: [embed] };
     }
 
@@ -1123,12 +1258,10 @@
     }
   }
 
-  // --- EXPORT / IMPORT ---
-
   function exportData() {
     const data = {
       version: 2,
-      webhooks: webhooks,
+      webhooks,
       templates: customTemplates,
       notes: document.getElementById('architect-notes').value
     };
@@ -1149,9 +1282,9 @@
         const data = JSON.parse(e.target.result);
         if (data.webhooks) { webhooks = data.webhooks; localStorage.setItem(STORAGE_WH, JSON.stringify(webhooks)); }
         if (data.templates) { customTemplates = data.templates; localStorage.setItem(STORAGE_TPL, JSON.stringify(customTemplates)); }
-        if (data.notes !== undefined) { 
-          document.getElementById('architect-notes').value = data.notes; 
-          localStorage.setItem(STORAGE_NOTES, data.notes); 
+        if (data.notes !== undefined) {
+          document.getElementById('architect-notes').value = data.notes;
+          localStorage.setItem(STORAGE_NOTES, data.notes);
         }
         renderWebhooks();
         renderCustomTemplates();
@@ -1161,10 +1294,8 @@
       }
     };
     reader.readAsText(file);
-    event.target.value = ''; // Reset input
+    event.target.value = '';
   }
-
-  // --- LORE CONSTRUCTOR (UNCHANGED) ---
 
   function updateLorePreview() {
     const icon = document.getElementById('lore-icon').value;
@@ -1177,7 +1308,6 @@
     const img = document.getElementById('lore-img').value.trim();
 
     let formatted = '';
-
     if (style === 'standard') {
       formatted = `### ${icon} ${name.toUpperCase()}\n> **Классификация:** \`${tag}\``;
       if (meta) formatted += `\n> **Параметры:** \`${meta}\``;
@@ -1197,7 +1327,6 @@
     } else if (style === 'chronicle') {
       formatted = `### ${icon} ${name.toUpperCase()}\n*${tag}${meta ? ' · ' + meta : ''}*\n────────────────────\n>>> ${desc.replace(/\n/g, '\n>>> ')}\n\n*— ${footer}*`;
     }
-
     if (img) formatted += `\n${img}`;
     document.getElementById('lore-preview').textContent = formatted;
   }
@@ -1289,19 +1418,23 @@
     updateDiscordPreview();
   }
 
-  // Notes auto-save
-  const notesEl = document.getElementById('architect-notes');
-  notesEl.value = localStorage.getItem(STORAGE_NOTES) || '';
-  notesEl.addEventListener('input', () => {
-    localStorage.setItem(STORAGE_NOTES, notesEl.value);
-  });
+  // Init
+  document.addEventListener('DOMContentLoaded', () => {
+    const unlocked = initAccessGate();
+    if (!unlocked) return; // Не рендерим терминал, если показываем 404
 
-  // Initialize everything
-  renderWebhooks();
-  renderCustomTemplates();
-  renderFields();
-  updateLorePreview();
-  updateDiscordPreview();
+    const notesEl = document.getElementById('architect-notes');
+    notesEl.value = localStorage.getItem(STORAGE_NOTES) || '';
+    notesEl.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_NOTES, notesEl.value);
+    });
+
+    renderWebhooks();
+    renderCustomTemplates();
+    renderFields();
+    updateLorePreview();
+    updateDiscordPreview();
+  });
 </script>
 </body>
 </html>
