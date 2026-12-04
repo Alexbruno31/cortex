@@ -2,7 +2,7 @@
 
 Веб-портал и база знаний для игрового и ролевого (ТРП) Discord-сообщества **«Кортекс: Под Сводом»**.
 
-🌐 **Живая версия сайта:** alexbruno31.github.io/cortex
+🌐 **Живая версия сайта:** [alexbruno31.github.io/cortex](https://alexbruno31.github.io/cortex/)
 
 ---
 
