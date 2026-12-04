@@ -27,6 +27,12 @@
     --green: #2ecc71;
     --text: #e0e2e8;
     --muted: #8a8f9e;
+    
+    /* Discord Colors */
+    --dc-bg: #2f3136;
+    --dc-text: #dcddde;
+    --dc-title: #ffffff;
+    --dc-footer: #99aab5;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -259,59 +265,20 @@
     border: 1px solid var(--gold);
   }
 
-  .btn-primary {
-    background: var(--gold);
-    color: #0b0c10;
-  }
-
+  .btn-primary { background: var(--gold); color: #0b0c10; }
   .btn-primary:hover { background: #eab832; }
-
-  .btn-secondary {
-    background: #0d0f15;
-    color: #fff;
-    border-color: var(--border);
-  }
-
-  .btn-secondary:hover {
-    border-color: var(--cyan);
-    color: var(--cyan);
-  }
-
-  .btn-accent {
-    background: rgba(217, 2, 238, 0.12);
-    color: #f08cff;
-    border-color: rgba(217, 2, 238, 0.45);
-  }
-
-  .btn-accent:hover {
-    background: rgba(217, 2, 238, 0.25);
-    color: #fff;
-  }
-
-  .btn-danger {
-    background: rgba(255, 68, 68, 0.12);
-    color: var(--red);
-    border-color: rgba(255, 68, 68, 0.4);
-  }
-
+  .btn-secondary { background: #0d0f15; color: #fff; border-color: var(--border); }
+  .btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); }
+  .btn-accent { background: rgba(217, 2, 238, 0.12); color: #f08cff; border-color: rgba(217, 2, 238, 0.45); }
+  .btn-accent:hover { background: rgba(217, 2, 238, 0.25); color: #fff; }
+  .btn-danger { background: rgba(255, 68, 68, 0.12); color: var(--red); border-color: rgba(255, 68, 68, 0.4); }
   .btn-danger:hover { background: rgba(255, 68, 68, 0.25); }
 
-  .status-msg {
-    margin-top: 12px;
-    font-size: 13px;
-    min-height: 20px;
-  }
-
+  .status-msg { margin-top: 12px; font-size: 13px; min-height: 20px; }
   .status-ok { color: var(--green); }
   .status-err { color: var(--red); }
 
-  .webhook-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-top: 12px;
-  }
-
+  .webhook-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
   .wh-item {
     display: flex;
     justify-content: space-between;
@@ -323,7 +290,6 @@
     font-size: 13px;
     gap: 8px;
   }
-
   .wh-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
   .preview-box {
@@ -340,13 +306,7 @@
     overflow-y: auto;
   }
 
-  .img-preview-row {
-    display: flex;
-    gap: 12px;
-    margin-top: 10px;
-    flex-wrap: wrap;
-  }
-
+  .img-preview-row { display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
   .img-thumb-box {
     background: #090b10;
     border: 1px dashed var(--border);
@@ -355,21 +315,49 @@
     max-width: 180px;
     display: none;
   }
+  .img-thumb-box img { max-width: 100%; max-height: 90px; display: block; border-radius: 3px; }
+  .img-thumb-box span { display: block; font-size: 10px; color: var(--muted); margin-top: 4px; }
 
-  .img-thumb-box img {
+  /* DISCORD LIVE PREVIEW STYLES */
+  .discord-preview-container {
+    background: #36393f;
+    padding: 15px;
+    border-radius: 6px;
+    margin-top: 15px;
+    border: 1px solid #202225;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+  .dc-embed {
+    background: #2f3136;
+    border-left: 4px solid var(--gold);
+    border-radius: 4px;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
     max-width: 100%;
-    max-height: 90px;
-    display: block;
-    border-radius: 3px;
+    word-wrap: break-word;
   }
-
-  .img-thumb-box span {
-    display: block;
-    font-size: 10px;
-    color: var(--muted);
-    margin-top: 4px;
-  }
-
+  .dc-author { font-size: 12px; font-weight: 600; color: var(--dc-title); display: flex; align-items: center; gap: 8px; }
+  .dc-title { font-size: 16px; font-weight: 600; color: var(--dc-title); }
+  .dc-desc { font-size: 14px; color: var(--dc-text); white-space: pre-wrap; line-height: 1.4; }
+  .dc-fields { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .dc-field { flex: 1 1 100%; display: flex; flex-direction: column; gap: 2px; }
+  .dc-field.inline { flex: 1 1 30%; min-width: 100px; }
+  .dc-field-name { font-size: 14px; font-weight: 600; color: var(--dc-title); }
+  .dc-field-value { font-size: 14px; color: var(--dc-text); white-space: pre-wrap; }
+  .dc-image { max-width: 100%; border-radius: 4px; margin-top: 4px; display: none; }
+  .dc-thumb { float: right; max-width: 80px; max-height: 80px; border-radius: 4px; margin-left: 12px; display: none; }
+  .dc-footer { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--dc-footer); margin-top: 8px; }
+  .dc-footer img { width: 20px; height: 20px; border-radius: 50%; display: none; }
+  
+  /* FIELD EDITOR UI */
+  .fields-editor { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .field-row { display: grid; grid-template-columns: 1fr 1.5fr auto auto; gap: 8px; align-items: center; }
+  .field-row input[type="text"] { padding: 6px 8px; font-size: 13px; }
+  .field-row label { display: flex; align-items: center; gap: 4px; font-size: 11px; text-transform: none; margin: 0; cursor: pointer; }
+  .field-row input[type="checkbox"] { cursor: pointer; }
+  
   footer {
     border-top: 1px solid var(--border);
     padding: 30px 5%;
@@ -413,7 +401,7 @@
         <div class="row-2">
           <div class="field">
             <label>Канал назначения (Webhook)</label>
-            <select id="wh-select">
+            <select id="wh-select" onchange="updateDiscordPreview()">
               <option value="">— Сначала добавь вебхук справа —</option>
             </select>
           </div>
@@ -446,14 +434,14 @@
         <div class="row-2">
           <div class="field">
             <label>Формат поста</label>
-            <select id="post-mode">
+            <select id="post-mode" onchange="toggleMode(); updateDiscordPreview();">
               <option value="embed">Карточка (Embed)</option>
               <option value="plain">Обычный текст</option>
             </select>
           </div>
           <div class="field">
             <label>Цвет полосы (для Embed)</label>
-            <select id="embed-color">
+            <select id="embed-color" onchange="updateDiscordPreview()">
               <option value="13935396">Золотой (Система / Архивы)</option>
               <option value="58879">Голубой (Игры / Киберсеть)</option>
               <option value="14222062">Фиолетовый (Заслон / Сюжет)</option>
@@ -466,24 +454,46 @@
         <div id="embed-extra">
           <div class="row-2">
             <div class="field">
-              <label>Надзаголовок (Author, необязательно)</label>
-              <input type="text" id="post-author" placeholder="Например: КОРПОРАЦИЯ C // НАДЗОР">
+              <label>Надзаголовок (Author)</label>
+              <input type="text" id="post-author" placeholder="Например: КОРПОРАЦИЯ C // НАДЗОР" oninput="updateDiscordPreview()">
             </div>
             <div class="field">
               <label>Заголовок карточки</label>
-              <input type="text" id="post-title" placeholder="Например: СВОДКА МЕГАПОЛИСА-12">
+              <input type="text" id="post-title" placeholder="Например: СВОДКА МЕГАПОЛИСА-12" oninput="updateDiscordPreview()">
             </div>
           </div>
 
           <div class="row-2">
             <div class="field">
               <label>Большая картинка / Баннер (URL)</label>
-              <input type="url" id="post-image" placeholder="https://.../banner.png" oninput="updateImgPreviews()">
+              <input type="url" id="post-image" placeholder="https://.../banner.png" oninput="updateDiscordPreview(); updateImgPreviews();">
             </div>
             <div class="field">
               <label>Миниатюра справа (Thumbnail URL)</label>
-              <input type="url" id="post-thumb" placeholder="https://.../icon.png" oninput="updateImgPreviews()">
+              <input type="url" id="post-thumb" placeholder="https://.../icon.png" oninput="updateDiscordPreview(); updateImgPreviews();">
             </div>
+          </div>
+          
+          <div class="row-2">
+            <div class="field">
+              <label>Футер (подпись внизу)</label>
+              <input type="text" id="embed-footer" placeholder="КОРТЕКС: ПОД СВОДОМ · АРХИВ" oninput="updateDiscordPreview()">
+            </div>
+            <div class="field" style="display: flex; align-items: flex-end; padding-bottom: 10px;">
+              <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin: 0;">
+                <input type="checkbox" id="embed-timestamp" checked onchange="updateDiscordPreview()" style="width: auto;">
+                Добавить время отправки (Timestamp)
+              </label>
+            </div>
+          </div>
+
+          <!-- BLOCK: EMBED FIELDS -->
+          <div class="field" style="margin-top: 10px;">
+            <label style="display: flex; justify-content: space-between; align-items: center;">
+              <span>Поля Embed (Fields)</span>
+              <button type="button" class="chip" onclick="addField()">+ Добавить поле</button>
+            </label>
+            <div class="fields-editor" id="fields-editor"></div>
           </div>
 
           <div class="img-preview-row">
@@ -499,7 +509,7 @@
         </div>
 
         <div class="field" style="margin-top: 10px;">
-          <label>Быстрые вставки</label>
+          <label>Текст сообщения / Описание</label>
           <div class="btn-group mono">
             <button type="button" class="chip" onclick="insertTag('@everyone ')">+ @everyone</button>
             <button type="button" class="chip" onclick="insertTag('@here ')">+ @here</button>
@@ -513,10 +523,18 @@
             <button type="button" class="chip" onclick="insertAtCursor('\n────────────────────\n')">Разделитель</button>
             <button type="button" class="chip" onclick="insertAtCursor('||спойлер||')">||Спойлер||</button>
           </div>
-          <textarea id="post-body" placeholder="Введи текст сообщения для канала Discord..."></textarea>
+          <textarea id="post-body" placeholder="Введи текст сообщения для канала Discord..." oninput="updateDiscordPreview()"></textarea>
         </div>
 
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <!-- LIVE PREVIEW WINDOW -->
+        <div class="discord-preview-container">
+          <div class="mono" style="font-size: 10px; color: #b9bbbe; margin-bottom: 8px; text-transform: uppercase;">Живой предпросмотр</div>
+          <div id="live-preview-content">
+            <!-- Preview injected here via JS -->
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px;">
           <button type="button" class="btn btn-primary" onclick="sendWebhook()">Отправить в Discord</button>
           <button type="button" class="btn btn-secondary" onclick="clearPost()">Очистить</button>
         </div>
@@ -634,7 +652,7 @@
           <span>[ + ] МОИ КАНАЛЫ (WEBHOOKS)</span>
         </div>
         <p style="font-size: 13px; color: var(--muted); margin-bottom: 14px;">
-          Ссылки сохраняются только в <b>localStorage</b> твоего браузера — в коде на GitHub их никто не увидит.
+          Ссылки сохраняются только в <b>localStorage</b> твоего браузера.
         </p>
 
         <div class="field">
@@ -655,7 +673,7 @@
           <span>[ * ] СОХРАНИТЬ СВОЙ ШАБЛОН</span>
         </div>
         <p style="font-size: 13px; color: var(--muted); margin-bottom: 12px;">
-          Настрой пост в пульте слева (заголовок, текст, цвет, картинку) и сохрани его сюда под своим названием.
+          Настрой пост в пульте слева и сохрани его сюда. Шаблоны поддерживают переменные <code style="color:var(--gold);">{date}</code>, <code style="color:var(--gold);">{time}</code>.
         </p>
         <div class="field">
           <label>Название твоего шаблона</label>
@@ -664,13 +682,30 @@
         <button type="button" class="btn btn-secondary" style="width: 100%;" onclick="saveCustomTemplate()">Сохранить текущий пост как шаблон</button>
         <div class="webhook-list" id="custom-tpl-list"></div>
       </div>
+      
+      <!-- EXPORT / IMPORT PANEL -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>[ ⇅ ] СИСТЕМА (БЭКАП)</span>
+        </div>
+        <p style="font-size: 13px; color: var(--muted); margin-bottom: 12px;">
+          Сохрани все свои вебхуки, шаблоны и блокнот в один файл, чтобы перенести на другое устройство или сделать резервную копию.
+        </p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-secondary" onclick="exportData()">📥 Экспорт в JSON</button>
+          <label class="btn btn-secondary" style="margin:0; cursor:pointer; text-align:center;">
+            📤 Импорт из JSON
+            <input type="file" accept=".json" onchange="importData(event)" style="display: none;">
+          </label>
+        </div>
+      </div>
 
       <div class="panel">
         <div class="panel-title">
           <span>[ = ] БЛОКНОТ АРХИТЕКТОРА</span>
           <span class="mono" style="font-size: 11px; color: var(--green);">АВТОСОХРАНЕНИЕ</span>
         </div>
-        <textarea id="architect-notes" style="min-height: 220px;" placeholder="Идеи для сюжета, заметки по игрокам, планы на ивенты... Всё сохраняется автоматически при вводе."></textarea>
+        <textarea id="architect-notes" style="min-height: 220px;" placeholder="Идеи для сюжета, заметки по игрокам, планы на ивенты..."></textarea>
       </div>
     </div>
   </div>
@@ -687,6 +722,7 @@
 
   let webhooks = JSON.parse(localStorage.getItem(STORAGE_WH) || '[]');
   let customTemplates = JSON.parse(localStorage.getItem(STORAGE_TPL) || '[]');
+  let currentFields = []; // Array to store embed fields [{name, value, inline}]
 
   const BUILTIN_TEMPLATES = {
     coop_general: {
@@ -694,83 +730,59 @@
       color: '58879',
       author: 'ИГРОВОЙ ОТДЕЛ // СБОР КОМАНДЫ',
       title: '◈ СОВМЕСТНЫЙ ИГРОВОЙ ВЕЧЕР',
-      body: '» **Игра:** Указать игру\n» **Старт:** Сегодня в 19:00 МСК\n» **Сбор:** Голосовой канал сообщества\n\nЗалетайте, даже если не участвуете в ТРП — рады всем.'
+      body: '» **Игра:** Указать игру\n» **Старт:** Сегодня в {time} МСК\n» **Сбор:** Голосовой канал сообщества\n\nЗалетайте, даже если не участвуете в ТРП — рады всем.',
+      footer: 'КОРТЕКС: ПОД СВОДОМ · ИГРОВОЙ ОТДЕЛ',
+      timestamp: true,
+      fields: []
     },
     coop_mc: {
       mode: 'embed',
       color: '3066993',
       author: 'ПЕСОЧНИЦА // MINECRAFT',
       title: '⬡ ЗАПУСК И СБОР В MINECRAFT',
-      body: '» **Версия / Сборка:** Указать версию\n» **Адрес / Подключение:** В закреплённом сообщении канала\n» **Время сбора:** 19:00 МСК\n\nСобираем ресурсы, строим базу и исследуем мир вместе.'
-    },
-    coop_terraria: {
-      mode: 'embed',
-      color: '58879',
-      author: 'ПРИКЛЮЧЕНИЯ // TERRARIA',
-      title: '⌖ ПОХОД И ЗАЧИСТКА БОССОВ',
-      body: '» **Сложность:** Эксперт / Мастер\n» **Цель на вечер:** Подготовка арены и фарм боссов\n» **Старт:** 20:00 МСК\n\nНужны бойцы всех классов.'
-    },
-    coop_factorio: {
-      mode: 'embed',
-      color: '13935396',
-      author: 'АВТОМАТИЗАЦИЯ // FACTORIO',
-      title: '⌬ ЗАПУСК КОНВЕЙЕРОВ',
-      body: '» **Задача:** Расширение производства и оборона периметра\n» **Старт:** 19:30 МСК\n\nЗавод должен расти.'
+      body: '» **Версия / Сборка:** Указать версию\n» **Адрес / Подключение:** В закреплённом сообщении канала\n» **Время сбора:** 19:00 МСК\n\nСобираем ресурсы, строим базу и исследуем мир вместе.',
+      footer: 'КОРТЕКС: ПОД СВОДОМ · MINECRAFT',
+      timestamp: false,
+      fields: [
+        { name: 'Дата', value: '{date}', inline: true },
+        { name: 'Время', value: '19:00 МСК', inline: true }
+      ]
     },
     rp_event: {
       mode: 'embed',
       color: '14222062',
       author: 'МЕГАПОЛИС-12 // СЮЖЕТНЫЙ ОТДЕЛ',
       title: '❖ СЮЖЕТНОЕ СОБЫТИЕ',
-      body: '» **Локация:** Указать сектор\n» **Начало:** 20:00 МСК\n» **Допуск:** Все принятые анкеты\n\n────────────────────\nКраткая вводная события перед стартом.'
-    },
-    rp_raid: {
-      mode: 'embed',
-      color: '13935396',
-      author: 'ЭКСПЕДИЦИОННЫЙ КОРПУС // ARC',
-      title: '◬ РЕЙД ЗА ПЕРИМЕТР (ПУСТОШЬ / ОКЕАН)',
-      body: '» **Направление:** Пустошь / Токсичный Океан\n» **Сбор группы:** 19:30 МСК\n» **Уровень угрозы:** Высокий\n\nПроверьте снаряжение и импланты перед выходом за Свод.'
-    },
-    rp_arbiter: {
-      mode: 'embed',
-      color: '16729156',
-      author: 'КОРПОРАЦИЯ B // КАРАТЕЛЬНЫЙ КОРПУС',
-      title: '† ПРОТОКОЛ ЗАЧИСТКИ · НАРУШЕНИЕ ТАБУ',
-      body: 'Фиксируется критическое нарушение Табу Мегаполиса.\nВ сектор направлены **Арбитеры** и оперативники **Когтей**.\n\nВсем гражданским немедленно покинуть зону операции.'
-    },
-    rp_cycle: {
-      mode: 'embed',
-      color: '13935396',
-      author: 'ЯДРО МЕГАПОЛИСА-12 // КОНТРОЛЬ ЦИКЛА',
-      title: '⧖ СМЕНА ФАЗЫ ГОРОДА (18 ЧАСОВ)',
-      body: '» **Текущая фаза:** Ночь (18ч) / День (18ч)\n» **До следующего утра:** 36ч\n\nИскусственное термоядерное солнце переведено в следующий режим. Будьте осторожны на нижних ярусах.'
+      body: '» **Локация:** Указать сектор\n» **Начало:** 20:00 МСК\n» **Допуск:** Все принятые анкеты\n\n────────────────────\nКраткая вводная события перед стартом.',
+      footer: 'АРХИВЫ АРХИТЕКТОРА',
+      timestamp: true,
+      fields: [
+        { name: 'Угроза', value: 'Высокая', inline: true },
+        { name: 'Фракция', value: 'Свободный вход', inline: true }
+      ]
     },
     rp_char_ok: {
       mode: 'embed',
       color: '3066993',
       author: 'РЕЕСТР ГРАЖДАН // ДОПУСК',
       title: '✦ АНКЕТА ПРИНЯТА',
-      body: '» **Персонаж:** Имя персонажа\n» **Фракция / Кровь:** Указать\n» **Сектор прибытия:** Указать\n\nДоступ к ролевым каналам Мегаполиса-12 открыт. Приятной игры.'
-    },
-    srv_update: {
-      mode: 'embed',
-      color: '58879',
-      author: 'БАЗА ДАННЫХ // ОБНОВЛЕНИЕ',
-      title: '▣ ОБНОВЛЕНИЕ ЛОРА И СИСТЕМ',
-      body: 'Внесены изменения в архивы проекта и правила:\n• Пункт первый\n• Пункт второй\n\nАктуальная информация уже доступна на сайте и в каналах.'
-    },
-    srv_partner: {
-      mode: 'embed',
-      color: '13935396',
-      author: 'ВНЕШНИЕ СВЯЗИ // ПАРТНЁРСТВО',
-      title: '※ ЗАКЛЮЧЕНО СОГЛАШЕНИЕ О СОТРУДНИЧЕСТВЕ',
-      body: 'К сети союзных серверов присоединился новый проект. Подробности и приглашение ниже.'
+      body: 'Доступ к ролевым каналам Мегаполиса-12 открыт. Приятной игры.',
+      footer: 'РЕЕСТР ГРАЖДАН · МЕГАПОЛИС-12',
+      timestamp: true,
+      fields: [
+        { name: 'Персонаж', value: 'Имя Фамилия', inline: true },
+        { name: 'Фракция', value: 'Независимый', inline: true },
+        { name: 'Сектор прибытия', value: 'Нижний Ярус', inline: true }
+      ]
     }
   };
+
+  // --- INITIALIZATION & UI RENDERING ---
 
   function renderWebhooks() {
     const select = document.getElementById('wh-select');
     const list = document.getElementById('wh-list');
+    const currentVal = select.value;
     select.innerHTML = '';
     list.innerHTML = '';
 
@@ -801,24 +813,7 @@
       item.appendChild(delBtn);
       list.appendChild(item);
     });
-  }
-
-  function addWebhook() {
-    const nameInput = document.getElementById('wh-name');
-    const urlInput = document.getElementById('wh-url');
-    const name = nameInput.value.trim();
-    const url = urlInput.value.trim();
-
-    if (!name || !url.startsWith('https://discord.com/api/webhooks/')) {
-      alert('Укажи название и корректную ссылку https://discord.com/api/webhooks/...');
-      return;
-    }
-
-    webhooks.push({ name, url });
-    localStorage.setItem(STORAGE_WH, JSON.stringify(webhooks));
-    nameInput.value = '';
-    urlInput.value = '';
-    renderWebhooks();
+    if (currentVal && webhooks.find(w => w.url === currentVal)) select.value = currentVal;
   }
 
   function renderCustomTemplates() {
@@ -851,13 +846,186 @@
     });
   }
 
+  function renderFields() {
+    const container = document.getElementById('fields-editor');
+    container.innerHTML = '';
+    currentFields.forEach((f, i) => {
+      const row = document.createElement('div');
+      row.className = 'field-row';
+      row.innerHTML = `
+        <input type="text" placeholder="Имя поля" value="${f.name || ''}" oninput="updateField(${i}, 'name', this.value)">
+        <input type="text" placeholder="Значение" value="${f.value || ''}" oninput="updateField(${i}, 'value', this.value)">
+        <label class="mono"><input type="checkbox" ${f.inline ? 'checked' : ''} onchange="updateField(${i}, 'inline', this.checked)"> Inline</label>
+        <button type="button" class="btn btn-danger" style="padding: 4px 8px; font-size: 11px;" onclick="removeField(${i})">✕</button>
+      `;
+      container.appendChild(row);
+    });
+  }
+
+  function addField() {
+    if(currentFields.length >= 25) return alert('Максимум 25 полей!');
+    currentFields.push({ name: '', value: '', inline: false });
+    renderFields();
+    updateDiscordPreview();
+  }
+
+  function removeField(index) {
+    currentFields.splice(index, 1);
+    renderFields();
+    updateDiscordPreview();
+  }
+
+  function updateField(index, key, val) {
+    currentFields[index][key] = val;
+    updateDiscordPreview();
+  }
+
+  // --- DISCORD LIVE PREVIEW ENGINE ---
+
+  function updateDiscordPreview() {
+    const mode = document.getElementById('post-mode').value;
+    const previewContainer = document.getElementById('live-preview-content');
+    
+    const author = document.getElementById('post-author').value.trim();
+    const title = document.getElementById('post-title').value.trim();
+    const body = document.getElementById('post-body').value.trim();
+    const colorHex = parseInt(document.getElementById('embed-color').value, 10).toString(16).padStart(6, '0');
+    const imageUrl = document.getElementById('post-image').value.trim();
+    const thumbUrl = document.getElementById('post-thumb').value.trim();
+    const footerText = document.getElementById('embed-footer').value.trim();
+    const showTimestamp = document.getElementById('embed-timestamp').checked;
+
+    // Handle Ping in preview
+    let displayBody = body;
+    if (mode === 'plain' || body.startsWith('@everyone') || body.startsWith('@here')) {
+       // Just show as is for now
+    }
+
+    if (mode === 'plain') {
+      previewContainer.innerHTML = `<div style="color: var(--dc-text); font-size: 14px; white-space: pre-wrap;">${body || '<span style="color:#72767d">Пустое сообщение...</span>'}</div>`;
+      return;
+    }
+
+    // Build Embed HTML
+    let html = `<div class="dc-embed" style="border-color: #${colorHex}; position: relative;">`;
+    
+    // Thumbnail needs to be placed top-right, usually floating
+    if (thumbUrl) {
+      html += `<img src="${thumbUrl}" class="dc-thumb" style="display:block;" onerror="this.style.display='none'">`;
+    }
+
+    if (author) html += `<div class="dc-author">${author}</div>`;
+    if (title) html += `<div class="dc-title">${title}</div>`;
+    if (body) html += `<div class="dc-desc">${body}</div>`;
+
+    if (currentFields.length > 0) {
+      html += `<div class="dc-fields">`;
+      currentFields.forEach(f => {
+        if (!f.name && !f.value) return;
+        html += `
+          <div class="dc-field ${f.inline ? 'inline' : ''}">
+            <div class="dc-field-name">${f.name}</div>
+            <div class="dc-field-value">${f.value}</div>
+          </div>
+        `;
+      });
+      html += `</div>`;
+    }
+
+    if (imageUrl) {
+      html += `<img src="${imageUrl}" class="dc-image" style="display:block;" onerror="this.style.display='none'">`;
+    }
+
+    if (footerText || showTimestamp) {
+      html += `<div class="dc-footer">`;
+      if (footerText) html += `<span>${footerText}</span>`;
+      if (showTimestamp) {
+        if (footerText) html += `<span>•</span>`;
+        // Simulate Discord timestamp
+        const now = new Date();
+        const timeStr = now.toLocaleDateString('ru-RU') + ' ' + now.toLocaleTimeString('ru-RU', {hour: '2-digit', minute:'2-digit'});
+        html += `<span>${timeStr}</span>`;
+      }
+      html += `</div>`;
+    }
+
+    html += `</div>`;
+    previewContainer.innerHTML = html;
+  }
+
+  function toggleMode() {
+    const mode = document.getElementById('post-mode').value;
+    document.getElementById('embed-extra').style.display = mode === 'embed' ? 'block' : 'none';
+  }
+
+  function updateImgPreviews() {
+    const imgUrl = document.getElementById('post-image').value.trim();
+    const thumbUrl = document.getElementById('post-thumb').value.trim();
+
+    const bannerBox = document.getElementById('prev-banner-box');
+    const bannerImg = document.getElementById('prev-banner-img');
+    if (imgUrl) { bannerImg.src = imgUrl; bannerBox.style.display = 'block'; } 
+    else { bannerBox.style.display = 'none'; }
+
+    const thumbBox = document.getElementById('prev-thumb-box');
+    const thumbImg = document.getElementById('prev-thumb-img');
+    if (thumbUrl) { thumbImg.src = thumbUrl; thumbBox.style.display = 'block'; } 
+    else { thumbBox.style.display = 'none'; }
+  }
+
+  // --- TEMPLATE LOGIC & VARIABLES ---
+
+  function replaceVariables(text) {
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('ru-RU');
+    const timeStr = now.toLocaleTimeString('ru-RU', {hour: '2-digit', minute:'2-digit'});
+    const unix = Math.floor(now.getTime() / 1000);
+    
+    return text
+      .replace(/\{date\}/g, dateStr)
+      .replace(/\{time\}/g, timeStr)
+      .replace(/\{timestamp\}/g, `<t:${unix}:F>`); // Discord timestamp format
+  }
+
+  function applyTemplate(key) {
+    if (!key) return;
+    let tpl = null;
+    if (key.startsWith('custom_')) {
+      tpl = customTemplates[parseInt(key.replace('custom_', ''), 10)];
+    } else {
+      tpl = BUILTIN_TEMPLATES[key];
+    }
+    if (!tpl) return;
+
+    document.getElementById('post-mode').value = tpl.mode || 'embed';
+    toggleMode();
+    if (tpl.color) document.getElementById('embed-color').value = tpl.color;
+    
+    document.getElementById('post-author').value = replaceVariables(tpl.author || '');
+    document.getElementById('post-title').value = replaceVariables(tpl.title || '');
+    document.getElementById('post-body').value = replaceVariables(tpl.body || '');
+    document.getElementById('post-image').value = tpl.image || '';
+    document.getElementById('post-thumb').value = tpl.thumb || '';
+    
+    document.getElementById('embed-footer').value = replaceVariables(tpl.footer || 'КОРТЕКС: ПОД СВОДОМ · АРХИВ АРХИТЕКТОРА');
+    document.getElementById('embed-timestamp').checked = tpl.timestamp !== false;
+
+    currentFields = (tpl.fields || []).map(f => ({
+      name: replaceVariables(f.name),
+      value: replaceVariables(f.value),
+      inline: f.inline
+    }));
+    
+    renderFields();
+    updateImgPreviews();
+    updateDiscordPreview();
+  }
+
   function saveCustomTemplate() {
     const nameInput = document.getElementById('custom-tpl-name');
     const name = nameInput.value.trim();
-    if (!name) {
-      alert('Введи название для своего шаблона.');
-      return;
-    }
+    if (!name) return alert('Введи название для своего шаблона.');
+    
     customTemplates.push({
       name: name,
       mode: document.getElementById('post-mode').value,
@@ -866,97 +1034,18 @@
       title: document.getElementById('post-title').value.trim(),
       image: document.getElementById('post-image').value.trim(),
       thumb: document.getElementById('post-thumb').value.trim(),
-      body: document.getElementById('post-body').value
+      body: document.getElementById('post-body').value,
+      footer: document.getElementById('embed-footer').value.trim(),
+      timestamp: document.getElementById('embed-timestamp').checked,
+      fields: currentFields
     });
+    
     localStorage.setItem(STORAGE_TPL, JSON.stringify(customTemplates));
     nameInput.value = '';
     renderCustomTemplates();
   }
 
-  function applyTemplate(key) {
-    if (!key) return;
-    let tpl = null;
-    if (key.startsWith('custom_')) {
-      const idx = parseInt(key.replace('custom_', ''), 10);
-      tpl = customTemplates[idx];
-    } else {
-      tpl = BUILTIN_TEMPLATES[key];
-    }
-    if (!tpl) return;
-
-    document.getElementById('post-mode').value = tpl.mode || 'embed';
-    document.getElementById('embed-extra').style.display = (tpl.mode === 'plain') ? 'none' : 'block';
-    if (tpl.color) document.getElementById('embed-color').value = tpl.color;
-    document.getElementById('post-author').value = tpl.author || '';
-    document.getElementById('post-title').value = tpl.title || '';
-    document.getElementById('post-image').value = tpl.image || '';
-    document.getElementById('post-thumb').value = tpl.thumb || '';
-    document.getElementById('post-body').value = tpl.body || '';
-    updateImgPreviews();
-  }
-
-  document.getElementById('post-mode').addEventListener('change', (e) => {
-    document.getElementById('embed-extra').style.display = e.target.value === 'embed' ? 'block' : 'none';
-  });
-
-  function updateImgPreviews() {
-    const imgUrl = document.getElementById('post-image').value.trim();
-    const thumbUrl = document.getElementById('post-thumb').value.trim();
-
-    const bannerBox = document.getElementById('prev-banner-box');
-    const bannerImg = document.getElementById('prev-banner-img');
-    if (imgUrl) {
-      bannerImg.src = imgUrl;
-      bannerBox.style.display = 'block';
-    } else {
-      bannerBox.style.display = 'none';
-    }
-
-    const thumbBox = document.getElementById('prev-thumb-box');
-    const thumbImg = document.getElementById('prev-thumb-img');
-    if (thumbUrl) {
-      thumbImg.src = thumbUrl;
-      thumbBox.style.display = 'block';
-    } else {
-      thumbBox.style.display = 'none';
-    }
-  }
-
-  function insertTag(tag) {
-    const body = document.getElementById('post-body');
-    body.value = tag + body.value;
-    body.focus();
-  }
-
-  function insertAtCursor(text) {
-    const el = document.getElementById('post-body');
-    const start = el.selectionStart;
-    const end = el.selectionEnd;
-    el.value = el.value.substring(0, start) + text + el.value.substring(end);
-    el.selectionStart = el.selectionEnd = start + text.length;
-    el.focus();
-  }
-
-  function insertLoreSymbol(text) {
-    const el = document.getElementById('lore-desc');
-    const start = el.selectionStart;
-    const end = el.selectionEnd;
-    el.value = el.value.substring(0, start) + text + el.value.substring(end);
-    el.selectionStart = el.selectionEnd = start + text.length;
-    el.focus();
-    updateLorePreview();
-  }
-
-  function clearPost() {
-    document.getElementById('post-author').value = '';
-    document.getElementById('post-title').value = '';
-    document.getElementById('post-image').value = '';
-    document.getElementById('post-thumb').value = '';
-    document.getElementById('post-body').value = '';
-    document.getElementById('tpl-select').value = '';
-    document.getElementById('send-status').textContent = '';
-    updateImgPreviews();
-  }
+  // --- WEBHOOK SENDING ---
 
   async function sendWebhook() {
     const url = document.getElementById('wh-select').value;
@@ -965,8 +1054,10 @@
     const title = document.getElementById('post-title').value.trim();
     const imageUrl = document.getElementById('post-image').value.trim();
     const thumbUrl = document.getElementById('post-thumb').value.trim();
-    const body = document.getElementById('post-body').value.trim();
+    let body = document.getElementById('post-body').value.trim();
     const color = parseInt(document.getElementById('embed-color').value, 10);
+    const footerText = document.getElementById('embed-footer').value.trim();
+    const showTimestamp = document.getElementById('embed-timestamp').checked;
     const status = document.getElementById('send-status');
 
     if (!url) {
@@ -974,7 +1065,7 @@
       status.textContent = 'Ошибка: выбери или добавь вебхук канала.';
       return;
     }
-    if (!body && !title && !imageUrl) {
+    if (!body && !title && !imageUrl && currentFields.length === 0) {
       status.className = 'status-msg mono status-err';
       status.textContent = 'Ошибка: сообщение пустое.';
       return;
@@ -990,18 +1081,24 @@
     } else {
       const embed = {
         color: color,
-        footer: { text: 'КОРТЕКС: ПОД СВОДОМ · АРХИВ АРХИТЕКТОРА' }
+        footer: { text: footerText || 'КОРТЕКС: ПОД СВОДОМ' }
       };
+      if (showTimestamp) embed.timestamp = new Date().toISOString();
       if (author) embed.author = { name: author };
       if (title) embed.title = title;
       if (cleanBody) embed.description = cleanBody;
       if (imageUrl) embed.image = { url: imageUrl };
       if (thumbUrl) embed.thumbnail = { url: thumbUrl };
 
-      payload = {
-        content: contentPing,
-        embeds: [embed]
-      };
+      if (currentFields.length > 0) {
+        embed.fields = currentFields.filter(f => f.name || f.value).map(f => ({
+          name: f.name || '⁠', // fallback for empty name
+          value: f.value || '⁠',
+          inline: f.inline
+        }));
+      }
+
+      payload = { content: contentPing, embeds: [embed] };
     }
 
     status.className = 'status-msg mono';
@@ -1026,6 +1123,49 @@
     }
   }
 
+  // --- EXPORT / IMPORT ---
+
+  function exportData() {
+    const data = {
+      version: 2,
+      webhooks: webhooks,
+      templates: customTemplates,
+      notes: document.getElementById('architect-notes').value
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `cortex_backup_${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  function importData(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const data = JSON.parse(e.target.result);
+        if (data.webhooks) { webhooks = data.webhooks; localStorage.setItem(STORAGE_WH, JSON.stringify(webhooks)); }
+        if (data.templates) { customTemplates = data.templates; localStorage.setItem(STORAGE_TPL, JSON.stringify(customTemplates)); }
+        if (data.notes !== undefined) { 
+          document.getElementById('architect-notes').value = data.notes; 
+          localStorage.setItem(STORAGE_NOTES, data.notes); 
+        }
+        renderWebhooks();
+        renderCustomTemplates();
+        alert('Данные успешно импортированы!');
+      } catch (err) {
+        alert('Ошибка при чтении файла: неверный формат JSON.');
+      }
+    };
+    reader.readAsText(file);
+    event.target.value = ''; // Reset input
+  }
+
+  // --- LORE CONSTRUCTOR (UNCHANGED) ---
+
   function updateLorePreview() {
     const icon = document.getElementById('lore-icon').value;
     const style = document.getElementById('lore-style').value;
@@ -1039,62 +1179,31 @@
     let formatted = '';
 
     if (style === 'standard') {
-      formatted = `### ${icon} ${name.toUpperCase()}
-> **Классификация:** \`${tag}\``;
-      if (meta) formatted += `
-> **Параметры:** \`${meta}\``;
-      formatted += `
-
-${desc}
-
-*— ${footer}*`;
+      formatted = `### ${icon} ${name.toUpperCase()}\n> **Классификация:** \`${tag}\``;
+      if (meta) formatted += `\n> **Параметры:** \`${meta}\``;
+      formatted += `\n\n${desc}\n\n*— ${footer}*`;
     } else if (style === 'dossier') {
-      formatted = `## ${icon} ДОСЬЕ // ${name.toUpperCase()}
-════════════════════════════
-**Статус / Фракция:** \`${tag}\``;
-      if (meta) formatted += `
-**Доп. данные:** \`${meta}\``;
-      formatted += `
-────────────────────────────
-${desc}
-════════════════════════════
-*Источник: ${footer}*`;
+      formatted = `## ${icon} ДОСЬЕ // ${name.toUpperCase()}\n════════════════════════════\n**Статус / Фракция:** \`${tag}\``;
+      if (meta) formatted += `\n**Доп. данные:** \`${meta}\``;
+      formatted += `\n────────────────────────────\n${desc}\n════════════════════════════\n*Источник: ${footer}*`;
     } else if (style === 'alert') {
-      formatted = `### ${icon} ПРОТОКОЛ: ${name.toUpperCase()}
-\`\`\`yaml
-КЛАССИФИКАЦИЯ: ${tag}`;
-      if (meta) formatted += `
-ПАРАМЕТРЫ: ${meta}`;
-      formatted += `
-\`\`\`
-${desc}
-
-*— ${footer}*`;
+      formatted = `### ${icon} ПРОТОКОЛ: ${name.toUpperCase()}\n\`\`\`yaml\nКЛАССИФИКАЦИЯ: ${tag}`;
+      if (meta) formatted += `\nПАРАМЕТРЫ: ${meta}`;
+      formatted += `\n\`\`\`\n${desc}\n\n*— ${footer}*`;
     } else if (style === 'minimal') {
       formatted = `**${icon} ${name.toUpperCase()}** · \`${tag}\``;
       if (meta) formatted += ` · \`${meta}\``;
-      formatted += `
-${desc}`;
+      formatted += `\n${desc}`;
     } else if (style === 'chronicle') {
-      formatted = `### ${icon} ${name.toUpperCase()}
-*${tag}${meta ? ' · ' + meta : ''}*
-────────────────────
->>> ${desc.replace(/\n/g, '\n>>> ')}
-
-*— ${footer}*`;
+      formatted = `### ${icon} ${name.toUpperCase()}\n*${tag}${meta ? ' · ' + meta : ''}*\n────────────────────\n>>> ${desc.replace(/\n/g, '\n>>> ')}\n\n*— ${footer}*`;
     }
 
-    if (img) {
-      formatted += `
-${img}`;
-    }
-
+    if (img) formatted += `\n${img}`;
     document.getElementById('lore-preview').textContent = formatted;
   }
 
   function copyLore() {
-    const text = document.getElementById('lore-preview').textContent;
-    navigator.clipboard.writeText(text).then(() => {
+    navigator.clipboard.writeText(document.getElementById('lore-preview').textContent).then(() => {
       const st = document.getElementById('copy-status');
       st.className = 'status-msg mono status-ok';
       st.textContent = '[ OK ] Разметка скопирована в буфер обмена.';
@@ -1104,8 +1213,9 @@ ${img}`;
 
   function sendLoreToPlain() {
     document.getElementById('post-mode').value = 'plain';
-    document.getElementById('embed-extra').style.display = 'none';
+    toggleMode();
     document.getElementById('post-body').value = document.getElementById('lore-preview').textContent;
+    updateDiscordPreview();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -1119,34 +1229,79 @@ ${img}`;
     const img = document.getElementById('lore-img').value.trim();
 
     document.getElementById('post-mode').value = 'embed';
-    document.getElementById('embed-extra').style.display = 'block';
+    toggleMode();
     document.getElementById('post-author').value = footer.toUpperCase();
     document.getElementById('post-title').value = `${icon} ${name.toUpperCase()}`;
     document.getElementById('post-image').value = img;
 
     let bodyText = '';
-    if (tag) bodyText += `**Классификация:** \`${tag}\`
-`;
-    if (meta) bodyText += `**Параметры:** \`${meta}\`
-`;
-    if (tag || meta) bodyText += `────────────────────
-`;
+    if (tag) bodyText += `**Классификация:** \`${tag}\`\n`;
+    if (meta) bodyText += `**Параметры:** \`${meta}\`\n`;
+    if (tag || meta) bodyText += `────────────────────\n`;
     bodyText += desc;
 
     document.getElementById('post-body').value = bodyText;
     updateImgPreviews();
+    updateDiscordPreview();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  function insertTag(tag) {
+    const body = document.getElementById('post-body');
+    body.value = tag + body.value;
+    body.focus();
+    updateDiscordPreview();
+  }
+
+  function insertAtCursor(text) {
+    const el = document.getElementById('post-body');
+    const start = el.selectionStart;
+    const end = el.selectionEnd;
+    el.value = el.value.substring(0, start) + text + el.value.substring(end);
+    el.selectionStart = el.selectionEnd = start + text.length;
+    el.focus();
+    updateDiscordPreview();
+  }
+
+  function insertLoreSymbol(text) {
+    const el = document.getElementById('lore-desc');
+    const start = el.selectionStart;
+    const end = el.selectionEnd;
+    el.value = el.value.substring(0, start) + text + el.value.substring(end);
+    el.selectionStart = el.selectionEnd = start + text.length;
+    el.focus();
+    updateLorePreview();
+  }
+
+  function clearPost() {
+    document.getElementById('post-author').value = '';
+    document.getElementById('post-title').value = '';
+    document.getElementById('post-image').value = '';
+    document.getElementById('post-thumb').value = '';
+    document.getElementById('post-body').value = '';
+    document.getElementById('embed-footer').value = 'КОРТЕКС: ПОД СВОДОМ · АРХИВ АРХИТЕКТОРА';
+    document.getElementById('embed-timestamp').checked = true;
+    document.getElementById('tpl-select').value = '';
+    document.getElementById('send-status').textContent = '';
+    currentFields = [];
+    renderFields();
+    updateImgPreviews();
+    updateDiscordPreview();
+  }
+
+  // Notes auto-save
   const notesEl = document.getElementById('architect-notes');
   notesEl.value = localStorage.getItem(STORAGE_NOTES) || '';
   notesEl.addEventListener('input', () => {
     localStorage.setItem(STORAGE_NOTES, notesEl.value);
   });
 
+  // Initialize everything
   renderWebhooks();
   renderCustomTemplates();
+  renderFields();
   updateLorePreview();
+  updateDiscordPreview();
 </script>
 </body>
 </html>
