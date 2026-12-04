@@ -117,7 +117,7 @@
   .nav-link.active { color: var(--gold); }
 
   main {
-    max-width: 1200px;
+    max-width: 1240px;
     margin: 0 auto;
     padding: 40px 5% 60px;
   }
@@ -146,12 +146,12 @@
 
   .grid-main {
     display: grid;
-    grid-template-columns: 1.3fr 1fr;
+    grid-template-columns: 1.35fr 1fr;
     gap: 25px;
     align-items: start;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 920px) {
     .grid-main { grid-template-columns: 1fr; }
   }
 
@@ -177,11 +177,11 @@
     align-items: center;
   }
 
-  .field { margin-bottom: 16px; }
+  .field { margin-bottom: 15px; }
 
   label {
     display: block;
-    font-size: 12px;
+    font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 1px;
     color: var(--muted);
@@ -205,7 +205,7 @@
     border-color: var(--gold);
   }
 
-  textarea { resize: vertical; min-height: 120px; }
+  textarea { resize: vertical; min-height: 115px; }
 
   .row-2 {
     display: grid;
@@ -213,22 +213,28 @@
     gap: 12px;
   }
 
-  @media (max-width: 500px) {
-    .row-2 { grid-template-columns: 1fr; }
+  .row-3 {
+    display: grid;
+    grid-template-columns: 110px 1fr 1fr;
+    gap: 12px;
+  }
+
+  @media (max-width: 600px) {
+    .row-2, .row-3 { grid-template-columns: 1fr; }
   }
 
   .btn-group {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 14px;
+    gap: 6px;
+    margin-bottom: 12px;
   }
 
   .chip {
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid var(--border);
     color: var(--text);
-    padding: 6px 12px;
+    padding: 5px 10px;
     border-radius: 4px;
     font-size: 12px;
     cursor: pointer;
@@ -242,10 +248,10 @@
   }
 
   .btn {
-    padding: 12px 22px;
+    padding: 11px 20px;
     border-radius: 4px;
     font-weight: 700;
-    font-size: 13px;
+    font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 1.5px;
     cursor: pointer;
@@ -271,6 +277,17 @@
     color: var(--cyan);
   }
 
+  .btn-accent {
+    background: rgba(217, 2, 238, 0.12);
+    color: #f08cff;
+    border-color: rgba(217, 2, 238, 0.45);
+  }
+
+  .btn-accent:hover {
+    background: rgba(217, 2, 238, 0.25);
+    color: #fff;
+  }
+
   .btn-danger {
     background: rgba(255, 68, 68, 0.12);
     color: var(--red);
@@ -292,7 +309,7 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    margin-top: 10px;
+    margin-top: 12px;
   }
 
   .wh-item {
@@ -304,6 +321,7 @@
     padding: 8px 12px;
     border-radius: 4px;
     font-size: 13px;
+    gap: 8px;
   }
 
   .wh-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -318,8 +336,38 @@
     white-space: pre-wrap;
     color: #cfd2dc;
     margin-top: 12px;
-    max-height: 260px;
+    max-height: 280px;
     overflow-y: auto;
+  }
+
+  .img-preview-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+
+  .img-thumb-box {
+    background: #090b10;
+    border: 1px dashed var(--border);
+    border-radius: 4px;
+    padding: 6px;
+    max-width: 180px;
+    display: none;
+  }
+
+  .img-thumb-box img {
+    max-width: 100%;
+    max-height: 90px;
+    display: block;
+    border-radius: 3px;
+  }
+
+  .img-thumb-box span {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 4px;
   }
 
   footer {
@@ -358,15 +406,41 @@
     <div>
       <div class="panel gold-top">
         <div class="panel-title">
-          <span>📡 Пульт вещания в Discord</span>
+          <span>[ // ] ПУЛЬТ ВЕЩАНИЯ В DISCORD</span>
           <span class="mono" style="font-size: 11px; color: var(--gold);">WEBHOOK</span>
         </div>
 
-        <div class="field">
-          <label>Куда отправляем (выбор сохранённого канала)</label>
-          <select id="wh-select">
-            <option value="">— Сначала добавь вебхук справа —</option>
-          </select>
+        <div class="row-2">
+          <div class="field">
+            <label>Канал назначения (Webhook)</label>
+            <select id="wh-select">
+              <option value="">— Сначала добавь вебхук справа —</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Загрузить готовый шаблон</label>
+            <select id="tpl-select" onchange="applyTemplate(this.value)">
+              <option value="">— Выбрать шаблон —</option>
+              <optgroup label="ИГРЫ И КООПЕРАТИВ">
+                <option value="coop_general">[ ИГРЫ ] Общий сбор на вечер</option>
+                <option value="coop_mc">[ MINECRAFT ] Запуск / Сбор на сервер</option>
+                <option value="coop_terraria">[ TERRARIA ] Поход / Боссы</option>
+                <option value="coop_factorio">[ FACTORIO ] Стройка завода</option>
+              </optgroup>
+              <optgroup label="ТРП · МЕГАПОЛИС-12">
+                <option value="rp_event">[ ТРП ] Сюжетный ивент</option>
+                <option value="rp_raid">[ РЕЙД ] Вылазка в Пустошь / Океан</option>
+                <option value="rp_arbiter">[ ТРЕВОГА ] Вмешательство Арбитеров и Когтей</option>
+                <option value="rp_cycle">[ ЦИКЛ ] Смена фазы (День / Ночь 18ч)</option>
+                <option value="rp_char_ok">[ АНКЕТА ] Допуск персонажа в сектор</option>
+              </optgroup>
+              <optgroup label="СЕРВЕР И АДМИНИСТРАЦИЯ">
+                <option value="srv_update">[ АРХИВ ] Обновление лора / Базы Данных</option>
+                <option value="srv_partner">[ СОЮЗ ] Новый сервер-партнёр</option>
+              </optgroup>
+              <optgroup label="МОИ ШАБЛОНЫ" id="custom-tpl-group"></optgroup>
+            </select>
+          </div>
         </div>
 
         <div class="row-2">
@@ -380,27 +454,64 @@
           <div class="field">
             <label>Цвет полосы (для Embed)</label>
             <select id="embed-color">
-              <option value="13935396">Золотой (Система / Лор)</option>
-              <option value="58879">Голубой (Игры / Кооп)</option>
-              <option value="14222062">Фиолетовый (Киберсеть / Ивент)</option>
-              <option value="16729156">Красный (Тревога / Зачистка)</option>
+              <option value="13935396">Золотой (Система / Архивы)</option>
+              <option value="58879">Голубой (Игры / Киберсеть)</option>
+              <option value="14222062">Фиолетовый (Заслон / Сюжет)</option>
+              <option value="16729156">Красный (Тревога / Корпорация B)</option>
+              <option value="3066993">Зелёный (Допуск / Одобрено)</option>
             </select>
           </div>
         </div>
 
-        <div class="field" id="title-wrap">
-          <label>Заголовок карточки (необязательно)</label>
-          <input type="text" id="post-title" placeholder="Например: СВОДКА МЕГАПОЛИСА-12 // ИВЕНТ">
+        <div id="embed-extra">
+          <div class="row-2">
+            <div class="field">
+              <label>Надзаголовок (Author, необязательно)</label>
+              <input type="text" id="post-author" placeholder="Например: КОРПОРАЦИЯ C // НАДЗОР">
+            </div>
+            <div class="field">
+              <label>Заголовок карточки</label>
+              <input type="text" id="post-title" placeholder="Например: СВОДКА МЕГАПОЛИСА-12">
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>Большая картинка / Баннер (URL)</label>
+              <input type="url" id="post-image" placeholder="https://.../banner.png" oninput="updateImgPreviews()">
+            </div>
+            <div class="field">
+              <label>Миниатюра справа (Thumbnail URL)</label>
+              <input type="url" id="post-thumb" placeholder="https://.../icon.png" oninput="updateImgPreviews()">
+            </div>
+          </div>
+
+          <div class="img-preview-row">
+            <div class="img-thumb-box" id="prev-banner-box">
+              <img id="prev-banner-img" alt="">
+              <span class="mono">БАННЕР EMBED</span>
+            </div>
+            <div class="img-thumb-box" id="prev-thumb-box">
+              <img id="prev-thumb-img" alt="">
+              <span class="mono">МИНИАТЮРА</span>
+            </div>
+          </div>
         </div>
 
-        <div class="field">
-          <label>Быстрые вставки и заготовки</label>
+        <div class="field" style="margin-top: 10px;">
+          <label>Быстрые вставки</label>
           <div class="btn-group mono">
             <button type="button" class="chip" onclick="insertTag('@everyone ')">+ @everyone</button>
             <button type="button" class="chip" onclick="insertTag('@here ')">+ @here</button>
-            <button type="button" class="chip" onclick="loadTemplate('coop')">Шаблон: Кооп-вечер</button>
-            <button type="button" class="chip" onclick="loadTemplate('rp')">Шаблон: Сюжетный ивент</button>
-            <button type="button" class="chip" onclick="loadTemplate('alert')">Шаблон: Тревога в секторе</button>
+            <button type="button" class="chip" onclick="insertAtCursor('◈ ')">◈</button>
+            <button type="button" class="chip" onclick="insertAtCursor('❖ ')">❖</button>
+            <button type="button" class="chip" onclick="insertAtCursor('⬡ ')">⬡</button>
+            <button type="button" class="chip" onclick="insertAtCursor('✦ ')">✦</button>
+            <button type="button" class="chip" onclick="insertAtCursor('⌬ ')">⌬</button>
+            <button type="button" class="chip" onclick="insertAtCursor('⌖ ')">⌖</button>
+            <button type="button" class="chip" onclick="insertAtCursor('※ ')">※</button>
+            <button type="button" class="chip" onclick="insertAtCursor('\n────────────────────\n')">Разделитель</button>
+            <button type="button" class="chip" onclick="insertAtCursor('||спойлер||')">||Спойлер||</button>
           </div>
           <textarea id="post-body" placeholder="Введи текст сообщения для канала Discord..."></textarea>
         </div>
@@ -414,13 +525,56 @@
 
       <div class="panel purple-top">
         <div class="panel-title">
-          <span>🧬 Генератор сводок / анкет (Markdown)</span>
-          <span class="mono" style="font-size: 11px; color: var(--purple);">1-CLICK COPY</span>
+          <span>[ ◈ ] КОНСТРУКТОР СВОДОК И АНКЕТ</span>
+          <span class="mono" style="font-size: 11px; color: var(--purple);">MARKDOWN / EMBED</span>
+        </div>
+
+        <div class="row-3">
+          <div class="field">
+            <label>Символ</label>
+            <select id="lore-icon" onchange="updateLorePreview()">
+              <option value="◈">◈ Ромб</option>
+              <option value="❖">❖ Кристалл</option>
+              <option value="⬡">⬡ Гексагон</option>
+              <option value="✦">✦ Искра</option>
+              <option value="⌬">⌬ Узел</option>
+              <option value="⌖">⌖ Прицел</option>
+              <option value="◬">◬ Пирамида</option>
+              <option value="⧖">⧖ Цикл</option>
+              <option value="☩">☩ Крест</option>
+              <option value="⸸">⸸ Клинок</option>
+              <option value="†">† Метка</option>
+              <option value="※">※ Знак</option>
+              <option value="▣">▣ Блок</option>
+              <option value="⟁">⟁ Вектор</option>
+              <option value="⚡︎">⚡︎ Разряд</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Стиль оформления</label>
+            <select id="lore-style" onchange="updateLorePreview()">
+              <option value="standard">Стандарт (Цитата + Подпись)</option>
+              <option value="dossier">Досье (Рамка + Поля)</option>
+              <option value="alert">Системный протокол (Блок кода)</option>
+              <option value="minimal">Строгий минимализм</option>
+              <option value="chronicle">Хроника / Лор-запись</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Подпись / Источник</label>
+            <select id="lore-footer" onchange="updateLorePreview()">
+              <option value="Архивы Архитектора · Мегаполис-12">Архивы Архитектора</option>
+              <option value="Корпорация B · Карательный корпус">Корпорация B · Надзор</option>
+              <option value="Корпорация C · Служба Глаз">Корпорация C · Глаза</option>
+              <option value="Чёрный Заслон · Старая Сеть">Чёрный Заслон</option>
+              <option value="Подворотни · Сводка Нижнего Яруса">Нижний Ярус</option>
+            </select>
+          </div>
         </div>
 
         <div class="row-2">
           <div class="field">
-            <label>Объект / Персонаж / Событие</label>
+            <label>Заголовок / Объект / Персонаж</label>
             <input type="text" id="lore-name" placeholder="Например: Сектор-04 / Рейд в Пустошь" oninput="updateLorePreview()">
           </div>
           <div class="field">
@@ -429,16 +583,46 @@
           </div>
         </div>
 
+        <div class="row-2">
+          <div class="field">
+            <label>Доп. строка (Время / Координаты / Уровень)</label>
+            <input type="text" id="lore-meta" placeholder="Например: Цикл 18ч · Доступ: Ограничен" oninput="updateLorePreview()">
+          </div>
+          <div class="field">
+            <label>Картинка для карточки (URL, необязательно)</label>
+            <input type="url" id="lore-img" placeholder="https://.../art.jpg" oninput="updateLorePreview()">
+          </div>
+        </div>
+
         <div class="field">
-          <label>Основная сводка</label>
-          <textarea id="lore-desc" style="min-height: 85px;" placeholder="Детали, условия участия, награды или описание объекта..." oninput="updateLorePreview()"></textarea>
+          <label>Вставка глифов и разметки в сводку</label>
+          <div class="btn-group mono">
+            <button type="button" class="chip" onclick="insertLoreSymbol('◈ ')">◈</button>
+            <button type="button" class="chip" onclick="insertLoreSymbol('❖ ')">❖</button>
+            <button type="button" class="chip" onclick="insertLoreSymbol('⬡ ')">⬡</button>
+            <button type="button" class="chip" onclick="insertLoreSymbol('✦ ')">✦</button>
+            <button type="button" class="chip" onclick="insertLoreSymbol('⌬ ')">⌬</button>
+            <button type="button" class="chip" onclick="insertLoreSymbol('⌖ ')">⌖</button>
+            <button type="button" class="chip" onclick="insertLoreSymbol('◬ ')">◬</button>
+            <button type="button" class="chip" onclick="insertLoreSymbol('⧖ ')">⧖</button>
+            <button type="button" class="chip" onclick="insertLoreSymbol('※ ')">※</button>
+            <button type="button" class="chip" onclick="insertLoreSymbol('» ')">»</button>
+            <button type="button" class="chip" onclick="insertLoreSymbol('• ')">•</button>
+            <button type="button" class="chip" onclick="insertLoreSymbol('┃ ')">┃</button>
+            <button type="button" class="chip" onclick="insertLoreSymbol('\n────────────────────\n')">── Линия ──</button>
+            <button type="button" class="chip" onclick="insertLoreSymbol('\n════════════════════\n')">══ Двойная ══</button>
+            <button type="button" class="chip" onclick="insertLoreSymbol('```yaml\nТекст\n```')">Блок кода</button>
+            <button type="button" class="chip" onclick="insertLoreSymbol('||скрытый текст||')">||Спойлер||</button>
+          </div>
+          <textarea id="lore-desc" style="min-height: 95px;" placeholder="Основной текст сводки, параметры персонажа или вводная..." oninput="updateLorePreview()"></textarea>
         </div>
 
         <div class="preview-box" id="lore-preview"></div>
 
         <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
           <button type="button" class="btn btn-secondary" onclick="copyLore()">Скопировать разметку</button>
-          <button type="button" class="btn btn-secondary" onclick="sendLoreToForm()">Перенести в пульт выше ↑</button>
+          <button type="button" class="btn btn-secondary" onclick="sendLoreToPlain()">В пульт как текст ↑</button>
+          <button type="button" class="btn btn-accent" onclick="sendLoreToEmbed()">В пульт как Embed ↑</button>
         </div>
         <div id="copy-status" class="status-msg mono"></div>
       </div>
@@ -447,7 +631,7 @@
     <div>
       <div class="panel cyan-top">
         <div class="panel-title">
-          <span>🔗 Мои каналы (Webhooks)</span>
+          <span>[ + ] МОИ КАНАЛЫ (WEBHOOKS)</span>
         </div>
         <p style="font-size: 13px; color: var(--muted); margin-bottom: 14px;">
           Ссылки сохраняются только в <b>localStorage</b> твоего браузера — в коде на GitHub их никто не увидит.
@@ -466,12 +650,27 @@
         <div class="webhook-list" id="wh-list"></div>
       </div>
 
+      <div class="panel gold-top">
+        <div class="panel-title">
+          <span>[ * ] СОХРАНИТЬ СВОЙ ШАБЛОН</span>
+        </div>
+        <p style="font-size: 13px; color: var(--muted); margin-bottom: 12px;">
+          Настрой пост в пульте слева (заголовок, текст, цвет, картинку) и сохрани его сюда под своим названием.
+        </p>
+        <div class="field">
+          <label>Название твоего шаблона</label>
+          <input type="text" id="custom-tpl-name" placeholder="Например: Набор в фракцию / Итоги недели">
+        </div>
+        <button type="button" class="btn btn-secondary" style="width: 100%;" onclick="saveCustomTemplate()">Сохранить текущий пост как шаблон</button>
+        <div class="webhook-list" id="custom-tpl-list"></div>
+      </div>
+
       <div class="panel">
         <div class="panel-title">
-          <span>📝 Личный блокнот Архитектора</span>
+          <span>[ = ] БЛОКНОТ АРХИТЕКТОРА</span>
           <span class="mono" style="font-size: 11px; color: var(--green);">АВТОСОХРАНЕНИЕ</span>
         </div>
-        <textarea id="architect-notes" style="min-height: 240px;" placeholder="Идеи для сюжета, заметки по игрокам, планы на ивенты... Всё сохраняется автоматически при вводе."></textarea>
+        <textarea id="architect-notes" style="min-height: 220px;" placeholder="Идеи для сюжета, заметки по игрокам, планы на ивенты... Всё сохраняется автоматически при вводе."></textarea>
       </div>
     </div>
   </div>
@@ -484,8 +683,90 @@
 <script>
   const STORAGE_WH = 'cortex_architect_webhooks';
   const STORAGE_NOTES = 'cortex_architect_notes';
+  const STORAGE_TPL = 'cortex_architect_custom_templates';
 
   let webhooks = JSON.parse(localStorage.getItem(STORAGE_WH) || '[]');
+  let customTemplates = JSON.parse(localStorage.getItem(STORAGE_TPL) || '[]');
+
+  const BUILTIN_TEMPLATES = {
+    coop_general: {
+      mode: 'embed',
+      color: '58879',
+      author: 'ИГРОВОЙ ОТДЕЛ // СБОР КОМАНДЫ',
+      title: '◈ СОВМЕСТНЫЙ ИГРОВОЙ ВЕЧЕР',
+      body: '» **Игра:** Указать игру\n» **Старт:** Сегодня в 19:00 МСК\n» **Сбор:** Голосовой канал сообщества\n\nЗалетайте, даже если не участвуете в ТРП — рады всем.'
+    },
+    coop_mc: {
+      mode: 'embed',
+      color: '3066993',
+      author: 'ПЕСОЧНИЦА // MINECRAFT',
+      title: '⬡ ЗАПУСК И СБОР В MINECRAFT',
+      body: '» **Версия / Сборка:** Указать версию\n» **Адрес / Подключение:** В закреплённом сообщении канала\n» **Время сбора:** 19:00 МСК\n\nСобираем ресурсы, строим базу и исследуем мир вместе.'
+    },
+    coop_terraria: {
+      mode: 'embed',
+      color: '58879',
+      author: 'ПРИКЛЮЧЕНИЯ // TERRARIA',
+      title: '⌖ ПОХОД И ЗАЧИСТКА БОССОВ',
+      body: '» **Сложность:** Эксперт / Мастер\n» **Цель на вечер:** Подготовка арены и фарм боссов\n» **Старт:** 20:00 МСК\n\nНужны бойцы всех классов.'
+    },
+    coop_factorio: {
+      mode: 'embed',
+      color: '13935396',
+      author: 'АВТОМАТИЗАЦИЯ // FACTORIO',
+      title: '⌬ ЗАПУСК КОНВЕЙЕРОВ',
+      body: '» **Задача:** Расширение производства и оборона периметра\n» **Старт:** 19:30 МСК\n\nЗавод должен расти.'
+    },
+    rp_event: {
+      mode: 'embed',
+      color: '14222062',
+      author: 'МЕГАПОЛИС-12 // СЮЖЕТНЫЙ ОТДЕЛ',
+      title: '❖ СЮЖЕТНОЕ СОБЫТИЕ',
+      body: '» **Локация:** Указать сектор\n» **Начало:** 20:00 МСК\n» **Допуск:** Все принятые анкеты\n\n────────────────────\nКраткая вводная события перед стартом.'
+    },
+    rp_raid: {
+      mode: 'embed',
+      color: '13935396',
+      author: 'ЭКСПЕДИЦИОННЫЙ КОРПУС // ARC',
+      title: '◬ РЕЙД ЗА ПЕРИМЕТР (ПУСТОШЬ / ОКЕАН)',
+      body: '» **Направление:** Пустошь / Токсичный Океан\n» **Сбор группы:** 19:30 МСК\n» **Уровень угрозы:** Высокий\n\nПроверьте снаряжение и импланты перед выходом за Свод.'
+    },
+    rp_arbiter: {
+      mode: 'embed',
+      color: '16729156',
+      author: 'КОРПОРАЦИЯ B // КАРАТЕЛЬНЫЙ КОРПУС',
+      title: '† ПРОТОКОЛ ЗАЧИСТКИ · НАРУШЕНИЕ ТАБУ',
+      body: 'Фиксируется критическое нарушение Табу Мегаполиса.\nВ сектор направлены **Арбитеры** и оперативники **Когтей**.\n\nВсем гражданским немедленно покинуть зону операции.'
+    },
+    rp_cycle: {
+      mode: 'embed',
+      color: '13935396',
+      author: 'ЯДРО МЕГАПОЛИСА-12 // КОНТРОЛЬ ЦИКЛА',
+      title: '⧖ СМЕНА ФАЗЫ ГОРОДА (18 ЧАСОВ)',
+      body: '» **Текущая фаза:** Ночь (18ч) / День (18ч)\n» **До следующего утра:** 36ч\n\nИскусственное термоядерное солнце переведено в следующий режим. Будьте осторожны на нижних ярусах.'
+    },
+    rp_char_ok: {
+      mode: 'embed',
+      color: '3066993',
+      author: 'РЕЕСТР ГРАЖДАН // ДОПУСК',
+      title: '✦ АНКЕТА ПРИНЯТА',
+      body: '» **Персонаж:** Имя персонажа\n» **Фракция / Кровь:** Указать\n» **Сектор прибытия:** Указать\n\nДоступ к ролевым каналам Мегаполиса-12 открыт. Приятной игры.'
+    },
+    srv_update: {
+      mode: 'embed',
+      color: '58879',
+      author: 'БАЗА ДАННЫХ // ОБНОВЛЕНИЕ',
+      title: '▣ ОБНОВЛЕНИЕ ЛОРА И СИСТЕМ',
+      body: 'Внесены изменения в архивы проекта и правила:\n• Пункт первый\n• Пункт второй\n\nАктуальная информация уже доступна на сайте и в каналах.'
+    },
+    srv_partner: {
+      mode: 'embed',
+      color: '13935396',
+      author: 'ВНЕШНИЕ СВЯЗИ // ПАРТНЁРСТВО',
+      title: '※ ЗАКЛЮЧЕНО СОГЛАШЕНИЕ О СОТРУДНИЧЕСТВЕ',
+      body: 'К сети союзных серверов присоединился новый проект. Подробности и приглашение ниже.'
+    }
+  };
 
   function renderWebhooks() {
     const select = document.getElementById('wh-select');
@@ -540,9 +821,106 @@
     renderWebhooks();
   }
 
+  function renderCustomTemplates() {
+    const group = document.getElementById('custom-tpl-group');
+    const list = document.getElementById('custom-tpl-list');
+    group.innerHTML = '';
+    list.innerHTML = '';
+
+    customTemplates.forEach((tpl, idx) => {
+      const opt = document.createElement('option');
+      opt.value = 'custom_' + idx;
+      opt.textContent = tpl.name;
+      group.appendChild(opt);
+
+      const item = document.createElement('div');
+      item.className = 'wh-item mono';
+      item.innerHTML = `<span>${tpl.name}</span>`;
+      const delBtn = document.createElement('button');
+      delBtn.className = 'btn btn-danger';
+      delBtn.style.padding = '4px 10px';
+      delBtn.style.fontSize = '11px';
+      delBtn.textContent = 'Удалить';
+      delBtn.onclick = () => {
+        customTemplates.splice(idx, 1);
+        localStorage.setItem(STORAGE_TPL, JSON.stringify(customTemplates));
+        renderCustomTemplates();
+      };
+      item.appendChild(delBtn);
+      list.appendChild(item);
+    });
+  }
+
+  function saveCustomTemplate() {
+    const nameInput = document.getElementById('custom-tpl-name');
+    const name = nameInput.value.trim();
+    if (!name) {
+      alert('Введи название для своего шаблона.');
+      return;
+    }
+    customTemplates.push({
+      name: name,
+      mode: document.getElementById('post-mode').value,
+      color: document.getElementById('embed-color').value,
+      author: document.getElementById('post-author').value.trim(),
+      title: document.getElementById('post-title').value.trim(),
+      image: document.getElementById('post-image').value.trim(),
+      thumb: document.getElementById('post-thumb').value.trim(),
+      body: document.getElementById('post-body').value
+    });
+    localStorage.setItem(STORAGE_TPL, JSON.stringify(customTemplates));
+    nameInput.value = '';
+    renderCustomTemplates();
+  }
+
+  function applyTemplate(key) {
+    if (!key) return;
+    let tpl = null;
+    if (key.startsWith('custom_')) {
+      const idx = parseInt(key.replace('custom_', ''), 10);
+      tpl = customTemplates[idx];
+    } else {
+      tpl = BUILTIN_TEMPLATES[key];
+    }
+    if (!tpl) return;
+
+    document.getElementById('post-mode').value = tpl.mode || 'embed';
+    document.getElementById('embed-extra').style.display = (tpl.mode === 'plain') ? 'none' : 'block';
+    if (tpl.color) document.getElementById('embed-color').value = tpl.color;
+    document.getElementById('post-author').value = tpl.author || '';
+    document.getElementById('post-title').value = tpl.title || '';
+    document.getElementById('post-image').value = tpl.image || '';
+    document.getElementById('post-thumb').value = tpl.thumb || '';
+    document.getElementById('post-body').value = tpl.body || '';
+    updateImgPreviews();
+  }
+
   document.getElementById('post-mode').addEventListener('change', (e) => {
-    document.getElementById('title-wrap').style.display = e.target.value === 'embed' ? 'block' : 'none';
+    document.getElementById('embed-extra').style.display = e.target.value === 'embed' ? 'block' : 'none';
   });
+
+  function updateImgPreviews() {
+    const imgUrl = document.getElementById('post-image').value.trim();
+    const thumbUrl = document.getElementById('post-thumb').value.trim();
+
+    const bannerBox = document.getElementById('prev-banner-box');
+    const bannerImg = document.getElementById('prev-banner-img');
+    if (imgUrl) {
+      bannerImg.src = imgUrl;
+      bannerBox.style.display = 'block';
+    } else {
+      bannerBox.style.display = 'none';
+    }
+
+    const thumbBox = document.getElementById('prev-thumb-box');
+    const thumbImg = document.getElementById('prev-thumb-img');
+    if (thumbUrl) {
+      thumbImg.src = thumbUrl;
+      thumbBox.style.display = 'block';
+    } else {
+      thumbBox.style.display = 'none';
+    }
+  }
 
   function insertTag(tag) {
     const body = document.getElementById('post-body');
@@ -550,38 +928,43 @@
     body.focus();
   }
 
-  function loadTemplate(type) {
-    const title = document.getElementById('post-title');
-    const body = document.getElementById('post-body');
-    const color = document.getElementById('embed-color');
-    document.getElementById('post-mode').value = 'embed';
-    document.getElementById('title-wrap').style.display = 'block';
+  function insertAtCursor(text) {
+    const el = document.getElementById('post-body');
+    const start = el.selectionStart;
+    const end = el.selectionEnd;
+    el.value = el.value.substring(0, start) + text + el.value.substring(end);
+    el.selectionStart = el.selectionEnd = start + text.length;
+    el.focus();
+  }
 
-    if (type === 'coop') {
-      color.value = '58879';
-      title.value = '🎮 СБОР НА ИГРОВОЙ ВЕЧЕР';
-      body.value = '**Игра:** Minecraft / Terraria / Factorio\n**Старт:** Сегодня в 19:00 МСК\n**Сбор:** Голосовой канал сообщества\n\nЗалетайте, даже если не участвуете в РП — места хватит всем.';
-    } else if (type === 'rp') {
-      color.value = '14222062';
-      title.value = '🎭 СЮЖЕТНОЕ СОБЫТИЕ · МЕГАПОЛИС-12';
-      body.value = '**Локация:** Нижний ярус / Подворотни\n**Время начала:** 20:00 МСК\n**Условия:** Допускаются все принятые анкеты.\n\nПодробности и вводная будут опубликованы перед стартом.';
-    } else if (type === 'alert') {
-      color.value = '16729156';
-      title.value = '⚠️ ВНИМАНИЕ · СИСТЕМНОЕ ОПОВЕЩЕНИЕ';
-      body.value = 'Фиксируется аномальная активность в секторе. Всем гражданам соблюдать регламент Мегаполиса-12.';
-    }
+  function insertLoreSymbol(text) {
+    const el = document.getElementById('lore-desc');
+    const start = el.selectionStart;
+    const end = el.selectionEnd;
+    el.value = el.value.substring(0, start) + text + el.value.substring(end);
+    el.selectionStart = el.selectionEnd = start + text.length;
+    el.focus();
+    updateLorePreview();
   }
 
   function clearPost() {
+    document.getElementById('post-author').value = '';
     document.getElementById('post-title').value = '';
+    document.getElementById('post-image').value = '';
+    document.getElementById('post-thumb').value = '';
     document.getElementById('post-body').value = '';
+    document.getElementById('tpl-select').value = '';
     document.getElementById('send-status').textContent = '';
+    updateImgPreviews();
   }
 
   async function sendWebhook() {
     const url = document.getElementById('wh-select').value;
     const mode = document.getElementById('post-mode').value;
+    const author = document.getElementById('post-author').value.trim();
     const title = document.getElementById('post-title').value.trim();
+    const imageUrl = document.getElementById('post-image').value.trim();
+    const thumbUrl = document.getElementById('post-thumb').value.trim();
     const body = document.getElementById('post-body').value.trim();
     const color = parseInt(document.getElementById('embed-color').value, 10);
     const status = document.getElementById('send-status');
@@ -591,7 +974,7 @@
       status.textContent = 'Ошибка: выбери или добавь вебхук канала.';
       return;
     }
-    if (!body && !title) {
+    if (!body && !title && !imageUrl) {
       status.className = 'status-msg mono status-err';
       status.textContent = 'Ошибка: сообщение пустое.';
       return;
@@ -605,14 +988,19 @@
     if (mode === 'plain') {
       payload = { content: body };
     } else {
+      const embed = {
+        color: color,
+        footer: { text: 'КОРТЕКС: ПОД СВОДОМ · АРХИВ АРХИТЕКТОРА' }
+      };
+      if (author) embed.author = { name: author };
+      if (title) embed.title = title;
+      if (cleanBody) embed.description = cleanBody;
+      if (imageUrl) embed.image = { url: imageUrl };
+      if (thumbUrl) embed.thumbnail = { url: thumbUrl };
+
       payload = {
         content: contentPing,
-        embeds: [{
-          title: title || undefined,
-          description: cleanBody,
-          color: color,
-          footer: { text: 'КОРТЕКС: ПОД СВОДОМ · АРХИВ АРХИТЕКТОРА' }
-        }]
+        embeds: [embed]
       };
     }
 
@@ -627,29 +1015,79 @@
       });
       if (res.ok) {
         status.className = 'status-msg mono status-ok';
-        status.textContent = '✓ Успешно отправлено в Discord.';
+        status.textContent = '[ OK ] Успешно отправлено в Discord.';
       } else {
         status.className = 'status-msg mono status-err';
-        status.textContent = `Ошибка Discord API: код ${res.status}`;
+        status.textContent = `[ ОШИБКА ] Discord API вернул код ${res.status}`;
       }
     } catch (e) {
       status.className = 'status-msg mono status-err';
-      status.textContent = 'Ошибка сети при отправке.';
+      status.textContent = '[ ОШИБКА ] Сбой сети при отправке.';
     }
   }
 
   function updateLorePreview() {
+    const icon = document.getElementById('lore-icon').value;
+    const style = document.getElementById('lore-style').value;
+    const footer = document.getElementById('lore-footer').value;
     const name = document.getElementById('lore-name').value.trim() || 'НАЗВАНИЕ ОБЪЕКТА / СОБЫТИЯ';
     const tag = document.getElementById('lore-tag').value.trim() || 'Статус / Сектор';
+    const meta = document.getElementById('lore-meta').value.trim();
     const desc = document.getElementById('lore-desc').value.trim() || 'Описание сводки...';
+    const img = document.getElementById('lore-img').value.trim();
 
-    const formatted =
-`### ◈ ${name.toUpperCase()}
-> **Классификация:** \`${tag}\`
+    let formatted = '';
+
+    if (style === 'standard') {
+      formatted = `### ${icon} ${name.toUpperCase()}
+> **Классификация:** \`${tag}\``;
+      if (meta) formatted += `
+> **Параметры:** \`${meta}\``;
+      formatted += `
 
 ${desc}
 
-*— Архивы Архитектора · Мегаполис-12*`;
+*— ${footer}*`;
+    } else if (style === 'dossier') {
+      formatted = `## ${icon} ДОСЬЕ // ${name.toUpperCase()}
+════════════════════════════
+**Статус / Фракция:** \`${tag}\``;
+      if (meta) formatted += `
+**Доп. данные:** \`${meta}\``;
+      formatted += `
+────────────────────────────
+${desc}
+════════════════════════════
+*Источник: ${footer}*`;
+    } else if (style === 'alert') {
+      formatted = `### ${icon} ПРОТОКОЛ: ${name.toUpperCase()}
+\`\`\`yaml
+КЛАССИФИКАЦИЯ: ${tag}`;
+      if (meta) formatted += `
+ПАРАМЕТРЫ: ${meta}`;
+      formatted += `
+\`\`\`
+${desc}
+
+*— ${footer}*`;
+    } else if (style === 'minimal') {
+      formatted = `**${icon} ${name.toUpperCase()}** · \`${tag}\``;
+      if (meta) formatted += ` · \`${meta}\``;
+      formatted += `
+${desc}`;
+    } else if (style === 'chronicle') {
+      formatted = `### ${icon} ${name.toUpperCase()}
+*${tag}${meta ? ' · ' + meta : ''}*
+────────────────────
+>>> ${desc.replace(/\n/g, '\n>>> ')}
+
+*— ${footer}*`;
+    }
+
+    if (img) {
+      formatted += `
+${img}`;
+    }
 
     document.getElementById('lore-preview').textContent = formatted;
   }
@@ -659,15 +1097,44 @@ ${desc}
     navigator.clipboard.writeText(text).then(() => {
       const st = document.getElementById('copy-status');
       st.className = 'status-msg mono status-ok';
-      st.textContent = '✓ Разметка скопирована в буфер обмена.';
+      st.textContent = '[ OK ] Разметка скопирована в буфер обмена.';
       setTimeout(() => { st.textContent = ''; }, 2500);
     });
   }
 
-  function sendLoreToForm() {
+  function sendLoreToPlain() {
     document.getElementById('post-mode').value = 'plain';
-    document.getElementById('title-wrap').style.display = 'none';
+    document.getElementById('embed-extra').style.display = 'none';
     document.getElementById('post-body').value = document.getElementById('lore-preview').textContent;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function sendLoreToEmbed() {
+    const icon = document.getElementById('lore-icon').value;
+    const footer = document.getElementById('lore-footer').value;
+    const name = document.getElementById('lore-name').value.trim() || 'СВОДКА';
+    const tag = document.getElementById('lore-tag').value.trim();
+    const meta = document.getElementById('lore-meta').value.trim();
+    const desc = document.getElementById('lore-desc').value.trim();
+    const img = document.getElementById('lore-img').value.trim();
+
+    document.getElementById('post-mode').value = 'embed';
+    document.getElementById('embed-extra').style.display = 'block';
+    document.getElementById('post-author').value = footer.toUpperCase();
+    document.getElementById('post-title').value = `${icon} ${name.toUpperCase()}`;
+    document.getElementById('post-image').value = img;
+
+    let bodyText = '';
+    if (tag) bodyText += `**Классификация:** \`${tag}\`
+`;
+    if (meta) bodyText += `**Параметры:** \`${meta}\`
+`;
+    if (tag || meta) bodyText += `────────────────────
+`;
+    bodyText += desc;
+
+    document.getElementById('post-body').value = bodyText;
+    updateImgPreviews();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -678,6 +1145,7 @@ ${desc}
   });
 
   renderWebhooks();
+  renderCustomTemplates();
   updateLorePreview();
 </script>
 </body>
