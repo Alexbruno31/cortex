@@ -61,7 +61,7 @@
 
   .mono { font-family: 'Share Tech Mono', monospace; }
 
-  /* ============ 404 DECOY (СЛОЙ КУБИКОВ) ============ */
+  /* ============ ЗАДНИЙ ПЛАН (КРАСНАЯ СЕТКА) ============ */
   .red-grid {
     position: fixed;
     inset: 0;
@@ -86,11 +86,15 @@
     padding: 20px;
     font-family: 'Share Tech Mono', monospace;
     pointer-events: none;
+    opacity: 0;
+    transition: opacity 1s ease;
   }
+  .secret-content.show { opacity: 1; }
   .secret-content h1 { font-size: 2.5rem; letter-spacing: 3px; color: var(--red); text-shadow: 0 0 20px rgba(255,0,0,0.8); margin-bottom: 10px; }
   .secret-content p { font-size: 1.1rem; color: var(--text); line-height: 1.8; }
   .secret-content .gold { color: var(--gold); }
 
+  /* ============ ПЕРЕДНИЙ ПЛАН (КУБИКИ) ============ */
   .cubes-container {
     position: fixed;
     inset: 0;
@@ -105,6 +109,7 @@
     background-color: #fdfdfd;
     outline: 1px solid #fdfdfd;
     will-change: transform;
+    transition: background-color 0.8s ease, outline-color 0.8s ease;
   }
 
   .cube-inner {
@@ -119,14 +124,47 @@
     text-align: center;
     user-select: none;
     background: #fdfdfd;
+    transition: background-color 0.8s ease, color 0.8s ease, text-shadow 0.8s ease;
   }
 
-  .fake-404 h2 { font-size: 60px; font-weight: 300; color: #333333; margin-bottom: 10px; letter-spacing: -1px; }
-  .fake-404 .subtitle { font-size: 18px; font-weight: 600; color: #777777; margin-bottom: 25px; }
-  .fake-404 p { font-size: 14px; line-height: 1.6; max-width: 520px; margin-bottom: 15px; color: #777777; }
+  .fake-404 h2 { font-size: 60px; font-weight: 300; color: #333333; margin-bottom: 10px; letter-spacing: -1px; transition: color 0.8s; }
+  .fake-404 .subtitle { font-size: 18px; font-weight: 600; color: #777777; margin-bottom: 25px; transition: color 0.8s; }
+  .fake-404 p { font-size: 14px; line-height: 1.6; max-width: 520px; margin-bottom: 15px; color: #777777; transition: color 0.8s; }
   .fake-404 span.link { color: #4183c4; }
-  /* Скрытая отсылка внутри кубиков */
+  
   .fake-404 .hidden-hint { color: #fdfdfd; background: #fdfdfd; font-family: monospace; font-size: 14px; margin-top: 40px; padding: 10px; }
+
+  /* ============ ЭФФЕКТ СМЕНЫ ФОНА (ГЛИТЧ) ============ */
+  .cubes-container.glitching .cube {
+    background-color: transparent;
+    outline-color: transparent;
+  }
+  
+  .cubes-container.glitching .cube-inner {
+    background: transparent;
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.6);
+  }
+
+  .cubes-container.glitching .fake-404 h2,
+  .cubes-container.glitching .fake-404 .subtitle,
+  .cubes-container.glitching .fake-404 p {
+    color: #ffffff;
+    text-shadow: 0 0 15px rgba(255, 0, 0, 0.8);
+    animation: text-glitch 0.2s infinite;
+  }
+
+  .cubes-container.glitching .fake-404 .hidden-hint {
+    display: none;
+  }
+
+  @keyframes text-glitch {
+    0% { transform: translate(0); }
+    25% { transform: translate(-2px, 2px); }
+    50% { transform: translate(2px, -2px); }
+    75% { transform: translate(-2px, -2px); }
+    100% { transform: translate(2px, 2px); }
+  }
 
   /* ============ HACKER MODAL ============ */
   #hacker-modal {
@@ -248,7 +286,7 @@
 </head>
 <body>
 
-<!-- ============ ЗАДНИЙ ПЛАН (Открывается в дыре) ============ -->
+<!-- ============ ЗАДНИЙ ПЛАН (Красная сетка) ============ -->
 <div class="red-grid"></div>
 <div class="secret-content">
   <h1>[ СИСТЕМА ЗАФИКСИРОВАЛА ПОПЫТКУ ДОСТУПА ]</h1>
@@ -259,10 +297,10 @@
   </p>
 </div>
 
-<!-- ============ ПЕРЕДНИЙ ПЛАН (Разрушаемая страница 404) ============ -->
+<!-- ============ ПЕРЕДНИЙ ПЛАН (Кубики) ============ -->
 <div class="cubes-container" id="cubesContainer"></div>
 
-<!-- Шаблон белой страницы 404 для кубиков -->
+<!-- Шаблон белой страницы 404 -->
 <template id="page404Template">
   <div class="cube-inner fake-404">
     <h2>404</h2>
@@ -273,7 +311,7 @@
     <p><span class="link">Read the full documentation</span> for more information about using GitHub Pages.</p>
     <p style="color: #6a737d; font-size: 14px; margin-top: 40px;">GitHub Pages · status: 404</p>
     
-    <!-- Отсылка, скрытая внутри каждого кубика -->
+    <!-- Отсылка -->
     <div class="hidden-hint" title="Сектор 404">
       [СИСТЕМА ЗАФИКСИРОВАЛА ПОПЫТКУ ДОСТУПА] <br>
       Вы не должны были это видеть. Арбитеры уже в пути. <br>
@@ -644,13 +682,16 @@
 
 <script>
   /* ============================================================
-     НАСТРОЙКИ ДОСТУПА И АНИМАЦИЯ РАЗРУШЕНИЯ
+     НАСТРОЙКИ ДОСТУПА И АНИМАЦИЯ
      ============================================================ */
   const SECRET_CODE = 'TABOO-OMEGA-12'; 
   const LS_UNLOCKED = 'cortex_hacker_unlocked';
   const container = document.getElementById('cubesContainer');
   const template = document.getElementById('page404Template');
-  let hasExploded = false;
+  
+  let cubes = [];
+  let isFalling = false;
+  let isGlitching = false;
 
   function getCodeFromUrl() {
     const hash = window.location.hash.slice(1);
@@ -674,11 +715,8 @@
     window.location.href = window.location.pathname;
   }
 
-  // --- АНИМАЦИЯ РАЗРУШЕНИЯ ---
-  function startDestruction(isSecretCodeCorrect) {
-    if (hasExploded) return;
-    hasExploded = true;
-    
+  // --- ЭТАП 1: Построение стены ---
+  function buildWall() {
     container.innerHTML = '';
     const cols = 20; 
     const rows = 12;  
@@ -687,7 +725,7 @@
 
     const centerCol = (cols - 1) / 2;
     const centerRow = (rows - 1) / 2;
-    let maxDelay = 0;
+    cubes = [];
 
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
@@ -699,38 +737,66 @@
         inner.style.left = `-${(c / cols) * 100}vw`;
         inner.style.top = `-${(r / rows) * 100}vh`;
         
-        cube.appendChild(inner);
+        cube.appendChild(clone);
         container.appendChild(cube);
 
         const dx = (c - centerCol) / 1.8;
         const dy = (r - centerRow);
         const distance = Math.sqrt(dx * dx + dy * dy);
-        const jaggedEdge = (Math.random() - 0.5) * 1.5;
 
-        if (distance + jaggedEdge < 2.8) {
-          const delay = 100 + (distance * 100) + (Math.random() * 180); // Ускорил старт
-          if (delay > maxDelay) maxDelay = delay;
-          
-          const randomRotate = (Math.random() - 0.5) * 90;
-
-          cube.animate(
-            [
-              { transform: 'translateY(0) rotate(0deg)', boxShadow: '0 0 0 rgba(0,0,0,0)' },
-              { transform: 'translateY(8px) rotate(0deg)', boxShadow: '0 12px 24px rgba(0,0,0,0.45)', offset: 0.12 },
-              { transform: `translateY(115vh) rotate(${randomRotate}deg)`, boxShadow: '0 12px 24px rgba(0,0,0,0.45)' }
-            ],
-            {
-              duration: 900 + Math.random() * 350,
-              delay: delay,
-              easing: 'cubic-bezier(0.55, 0.055, 0.675, 0.19)',
-              fill: 'forwards'
-            }
-          );
-        }
+        cubes.push({ element: cube, distance: distance, randomRotate: (Math.random() - 0.5) * 90 });
       }
     }
+  }
 
-    // Показываем модалку после падения
+  // --- ЭТАП 2: Смена фона и Глитч ---
+  function startBreakSequence(isSecretCodeCorrect, delayTime) {
+    if (isFalling || isGlitching) return;
+    isGlitching = true;
+
+    // Включаем глитч (фон кубиков становится прозрачным, текст краснеет и дергается)
+    container.classList.add('glitching');
+
+    // Ждем, чтобы пользователь увидел этот эффект, затем роняем кубики
+    setTimeout(() => {
+      // Показываем секретный текст на фоне
+      document.querySelector('.secret-content').classList.add('show');
+      
+      // Запускаем падение
+      triggerFall(isSecretCodeCorrect);
+    }, delayTime);
+  }
+
+  // --- ЭТАП 3: Падение ---
+  function triggerFall(isSecretCodeCorrect) {
+    if (isFalling) return;
+    isFalling = true;
+
+    let maxDelay = 0;
+
+    cubes.forEach(cubeData => {
+      const jaggedEdge = (Math.random() - 0.5) * 1.5;
+      
+      if (cubeData.distance + jaggedEdge < 2.8) {
+        const delay = 100 + (cubeData.distance * 100) + (Math.random() * 180);
+        if (delay > maxDelay) maxDelay = delay;
+
+        cubeData.element.animate(
+          [
+            { transform: 'translateY(0) rotate(0deg)', boxShadow: '0 0 0 rgba(0,0,0,0)' },
+            { transform: 'translateY(8px) rotate(0deg)', boxShadow: '0 12px 24px rgba(0,0,0,0.45)', offset: 0.12 },
+            { transform: `translateY(115vh) rotate(${cubeData.randomRotate}deg)`, boxShadow: '0 12px 24px rgba(0,0,0,0.45)' }
+          ],
+          {
+            duration: 900 + Math.random() * 350,
+            delay: delay,
+            easing: 'cubic-bezier(0.55, 0.055, 0.675, 0.19)',
+            fill: 'forwards'
+          }
+        );
+      }
+    });
+
     if (isSecretCodeCorrect) {
       setTimeout(() => {
         document.getElementById('hacker-modal').style.display = 'flex';
@@ -749,13 +815,13 @@
 
     if (urlCode && urlCode === SECRET_CODE) {
       window.history.replaceState(null, '', window.location.pathname);
-      startDestruction(true); // Взрыв с последующей модалкой
+      startBreakSequence(true, 800); // Для взломщика — глитч 0.8 сек и падение
       return false; 
     }
 
-    // Если нет кода, запускаем взрыв через 3 секунды для простых смертных
+    // Для обычных смертных: 3 секунды смотрим на 404, потом 1.5 сек глитча, потом падение
     setTimeout(() => {
-      startDestruction(false);
+      startBreakSequence(false, 1500);
     }, 3000);
     return false;
   }
@@ -776,6 +842,8 @@
       });
     }
     
+    buildWall(); 
+    
     const unlocked = initAccessGate();
     if (unlocked) {
       initTerminalLogic();
@@ -783,8 +851,9 @@
   });
 
   /* ============================================================
-     ЛОГИКА ТЕРМИНАЛА (ОСТАЛЬНОЙ КОД БЕЗ ИЗМЕНЕНИЙ)
+     ЛОГИКА ТЕРМИНАЛА
      ============================================================ */
+  // (Весь остальной JS код терминала остался без изменений)
   const STORAGE_WH = 'cortex_architect_webhooks';
   const STORAGE_NOTES = 'cortex_architect_notes';
   const STORAGE_TPL = 'cortex_architect_custom_templates';
